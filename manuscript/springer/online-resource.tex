@@ -1,0 +1,390 @@
+% Online Resource 1: scientific methods, validations, and sensitivity analyses only.
+\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{textcomp}
+
+\newcommand{\Code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ResultGridPhaseEvaluations}{18,816}
+\newcommand{\ResultGuardedPhaseCanonicalChanged}{38}
+\newcommand{\ResultGridPhaseCanonicalTotal}{2,352}
+\newcommand{\ResultGuardedPhaseCanonicalDiscordantMin}{262}
+\newcommand{\ResultGuardedPhaseCanonicalDiscordantMax}{284}
+\newcommand{\ResultNativePhaseCanonicalChanged}{84}
+\newcommand{\ResultCropPhaseCanonicalChanged}{53}
+\newcommand{\ResultCanonicalCells}{6}
+\newcommand{\ResultGridPhaseCanonicalCellsMin}{6}
+\newcommand{\ResultCanonicalSampledPairs}{2,352}
+\newcommand{\ResultEdgeCensorCanonicalSampledEventSetDiscordant}{243}
+\newcommand{\ResultEdgeCensorCanonicalCellsEventSetDiscordant}{4}
+\newcommand{\ResultBurstEventSets}{1,200}
+\newcommand{\ResultBurstPositiveEventSets}{0}
+\newcommand{\ResultBurstEventSetsWithShortISI}{0}
+\newcommand{\ResultBurstEvaluablePairs}{3,595}
+\newcommand{\ResultBurstChangedPairs}{0}
+\newcommand{\ResultBurstUnavailablePairs}{605}
+\newcommand{\ResultBoundaryPrimaryChanged}{4}
+\newcommand{\ResultBoundaryCanonicalRows}{2,520}
+\newcommand{\ResultBoundaryCanonicalChanged}{0}
+\newcommand{\ResultPRCPhaseCount}{16}
+\newcommand{\ResultPRCPeakType}{Type~I}
+\newcommand{\ResultPRCMidType}{Type~II}
+\newcommand{\ResultPRCRMSDifference}{0.2466}
+\newcommand{\ResultPRCMaxDifference}{0.3487}
+\newcommand{\ResultDenseCutoffFive}{124}
+\newcommand{\ResultDenseCutoffTen}{101}
+\newcommand{\ResultDenseCutoffTwenty}{68}
+\newcommand{\ResultDenseCutoffFifty}{32}
+\newcommand{\ResultDenseCutoffHundred}{9}
+\newcommand{\ResultSampledCutoffFive}{1,585}
+\newcommand{\ResultSampledCutoffTen}{1,366}
+\newcommand{\ResultSampledCutoffTwenty}{1,000}
+\newcommand{\ResultSampledCutoffFifty}{456}
+\newcommand{\ResultSampledCutoffHundred}{120}
+
+\hypersetup{
+  pdftitle={Online Resource 1: Event conventions and finite sampling shape spike-time measurements in fixed neuronal trajectories},
+  pdfauthor={G. Blake Pierpoint; Olivier Bernard; Yichen Liu},
+  pdfsubject={Scientific methods, validations, and sensitivity analyses},
+  pdfkeywords={spike timing, event detection, output sampling, computational neuroscience}
+}
+
+\begin{document}
+
+\title[Online Resource 1]{Online Resource 1 for ``Event conventions and finite sampling
+shape spike-time measurements in fixed neuronal trajectories''}
+
+\author*[1,4]{\fnm{G. Blake} \sur{Pierpoint}}\email{gpierpo1@jh.edu}
+\author[2,4]{\fnm{Olivier} \sur{Bernard}}
+\author[3,4]{\fnm{Yichen} \sur{Liu}}
+
+\affil*[1]{\orgdiv{Department of Biomedical Engineering, Whiting School of Engineering},
+  \orgname{Johns Hopkins University}, \orgaddress{\street{3400 North Charles Street},
+  \city{Baltimore}, \state{Maryland}, \postcode{21218}, \country{USA}}}
+\affil[2]{\orgdiv{UFR PhITEM (Physics, Engineering, Earth, Environment, Mechanics)},
+  \orgname{Universit\'e Grenoble Alpes}, \orgaddress{\street{230 rue de la Physique},
+  \city{Saint-Martin-d'H\`eres}, \postcode{38400}, \country{France}}}
+\affil[3]{\orgdiv{Department of Computer Science and Engineering},
+  \orgname{Shanghai Jiao Tong University}, \orgaddress{\street{800 Dongchuan Road},
+  \city{Shanghai}, \postcode{200240}, \country{China}}}
+\affil[4]{\orgname{Weyl Center for Mathematical Physics},
+  \orgaddress{\street{1235 Pennsylvania Avenue SE, Suite 1294},
+  \city{Washington}, \state{DC}, \postcode{20003}, \country{USA}}}
+
+\abstract{This Online Resource records the scientific implementation details, validation
+scope, protocol corrections, sensitivity analyses, endpoint-coverage audit, and constructed
+controls for the accompanying fixed-trajectory spike-event convention benchmark.}
+
+\maketitle
+
+\section{Closed-form controls}\label{sec:controls}
+
+For baseline $B$, amplitude $A$, onset $t_0$, rise $r$, and fall $f$, the asymmetric pulse
+control was
+\begin{equation}
+V(t)=
+\begin{cases}
+B+A\sin^2[\pi(t-t_0)/(2r)],&t_0\le t\le t_0+r,\\
+B+A\cos^2[\pi(t-t_0-r)/(2f)],&t_0+r<t\le t_0+r+f,\\
+B,&\text{otherwise}.
+\end{cases}
+\end{equation}
+For $B<\theta<B+A$, its exact rising crossing, voltage peak, and rising-derivative peak
+were
+\begin{equation}
+t_\theta=t_0+\frac{2r}{\pi}\sin^{-1}\sqrt{\frac{\theta-B}{A}},\qquad
+t_{\rm peak}=t_0+r,\qquad t_{\dot V,\rm peak}=t_0+r/2.
+\end{equation}
+Transverse, asymmetric, grazing, and close-doublet controls fixed waveform shape and
+expected event counts before the pilot. The grazing waveform touched the middle threshold
+without exceeding it; the close doublet exercised merge boundaries.
+
+\section{Canonical model equations and parameters}\label{sec:models}
+
+\subsection{Hodgkin--Huxley}
+
+The implementation used the standard four-state membrane system
+\citep{HodgkinHuxley1952},
+\begin{align}
+\dot V&=I-120m^3h(V-50)-36n^4(V+77)-0.3(V+54.4),\\
+\dot x&=\alpha_x(V)(1-x)-\beta_x(V)x,\qquad x\in\{m,h,n\}.
+\end{align}
+Voltage was in mV, time in ms, and membrane capacitance was one. Initial voltage was
+$-65$~mV and gates began at steady state. Constant-current regimes were
+6.5~$\mu$A/cm$^2$ for 800~ms with 200~ms discarded and 10~$\mu$A/cm$^2$ for 800~ms with
+100~ms discarded. Removable rate singularities were evaluated by their series limits.
+
+\subsection{Morris--Lecar}
+
+The frozen Morris--Lecar parameter tuple
+\citep{MorrisLecar1981,RenaultThieullenTrelat2018} used
+\begin{align}
+C\dot V={}&I-g_{\rm Ca}m_\infty(V)(V-V_{\rm Ca})
+-g_{\rm K}w(V-V_{\rm K})-g_{\rm L}(V-V_{\rm L}),\\
+\dot w={}&\phi[w_\infty(V)-w]/\tau_w(V),
+\end{align}
+with $C=20~\mu$F/cm$^2$, conductances $(4.4,8,2)$~mS/cm$^2$, reversal potentials
+$(120,-84,-60)$~mV, gating parameters $(-1.2,18,2,30)$~mV, and
+$\phi=0.04$~ms$^{-1}$. Currents were 90 and 110~$\mu$A/cm$^2$. The first
+citation identifies the model family; the second documents use of the complete
+tuple. Neither source is asserted to have originated the tuple, and the two
+currents are author-specified.
+
+\subsection{Izhikevich}
+
+The regular-spiking system \citep{Izhikevich2003} was
+\begin{equation}
+\dot V=0.04V^2+5V+140-u+I,\qquad \dot u=a(bV-u),
+\end{equation}
+with $a=0.02$, $b=0.2$, $I=10$, and reset $V\leftarrow -65$~mV,
+$u\leftarrow u+8$ whenever $V$ reached 30~mV upward. Initial state was
+$(-65,-13)$. Integration was piecewise continuous between exact reset events; reset time
+was annotation, not a primary detector output.
+
+\subsection{Hindmarsh--Rose}
+
+The bursting system \citep{HindmarshRose1984} was
+\begin{align}
+\dot x&=y-ax^3+bx^2-z+I,\\
+\dot y&=c-dx^2-y,\\
+\dot z&=r[s(x-x_R)-z],
+\end{align}
+with $(a,b,c,d,r,s,x_R,I)=(1,3,1,5,0.006,4,-1.6,3.25)$ and initial state
+$(-1.6,-10,0)$. The first 500 of 1,500 model-time units were discarded. This duration was
+a pilot-permitted convergence calibration.
+
+\section{Detector, boundary, matcher, and metric details}\label{sec:detectors}
+
+Voltage-root candidates required a below-threshold sample followed by an equal-or-above
+sample and eventual strict exceedance. A shape-preserving cubic interpolant and Brent
+solver localized each bracket. Sampled-grid and sampled-linear predicates applied the
+literal below-to-equal-or-above transition, so a sampled tangency could be an operational
+sample event without being a continuous crossing. Quadratic extrema used a three-point fit
+only when concave and when the vertex lay inside the bracket; otherwise the sample time and
+a reason flag were retained.
+
+The derivative was a second-order finite-difference gradient. For each local voltage peak
+above the low threshold, one positive derivative maximum was sought in the non-overlapping
+interval after the preceding voltage-peak sample through the current peak. The merge rule
+retained the earlier candidate when the next separation was strictly less than its window;
+equality was not merged.
+
+The event-matching recurrence was
+\begin{equation}
+D_{ij}=\min\{D_{i-1,j}+1,D_{i,j-1}+1,
+D_{i-1,j-1}+|a_i-b_j|/(q\widetilde{\mathrm{ISI}})\},
+\end{equation}
+where substitution was available only when its cost was below one. The primary $q$ was
+0.25 and sensitivity $q$ was 0.10. Deterministic tie order preferred a valid match, then a
+left deletion, then a right insertion. Matched timing summaries are conditional on this
+correspondence; unmatched operations were retained separately.
+
+The exact exponential-kernel van Rossum distance was
+\begin{equation}
+D_{\rm VR}^2=\frac12\sum_{i,j}e^{-|a_i-a_j|/\tau}
++\frac12\sum_{i,j}e^{-|b_i-b_j|/\tau}
+-\sum_{i,j}e^{-|a_i-b_j|/\tau}.
+\end{equation}
+For matched pairs, phase-locking magnitude was
+$|\langle\exp[i2\pi(b_k-a_k)/\widetilde{\mathrm{ISI}}]\rangle|$.
+
+\subsection{Cardinality-preservation lemma: detailed assumptions}
+
+For a fixed observation $O_\theta[x]$, let $P$ be the event predicate and let
+$\mathcal{B}=\{B_1,\ldots,B_n\}$ be its observed candidate brackets. Assume (i) each
+physical predicate event maps to one and only one $B_i$; (ii) no $B_i$ is spurious; (iii)
+each event is transverse; and (iv) after either localization map $L_a$ or $L_b$, successive
+timestamps remain outside the common strict merge window. Then
+\begin{equation}
+ S_{a,\theta}=\{L_a(B_i)\}_{i=1}^n,
+ \qquad
+ S_{b,\theta}=\{L_b(B_i)\}_{i=1}^n,
+ \qquad
+ |S_{a,\theta}|=|S_{b,\theta}|=n.
+\end{equation}
+The bijection between events and brackets proves the pre-merge equality. Assumption (iv)
+makes merging the identity on both sets, proving the post-merge equality. The localizers
+can nevertheless assign different times within a common bracket. Conversely, unequal
+cardinality establishes only that one or more premises failed; it does not by itself
+identify whether the cause was a changed predicate, lost observability under sampling,
+nontransversality, bracket duplication, inadequate isolation, or merge behavior.
+
+\section{Reference refinement and independent validation}\label{sec:validation}
+
+Model references were generated at three levels: output spacing and maximum step were
+halved at each level while relative tolerance tightened by a factor of ten. Middle-root
+event sets were matched between levels. Acceptance required no unmatched event, decreasing
+maximum event-time change, and a final change below the frozen error limit. Analytic cells
+used closed-form truth or two spacing halvings.
+
+An independent implementation validated all eight conventions on analytic signals and
+deterministic randomized pulse trains. Separate checks covered matching gap and tie
+boundaries, van Rossum and phase-locking identities, burst minimum size, phase-shift sign
+boundaries, model right-hand sides, refined short trajectories, Izhikevich reset annotation,
+and derivative-cycle anchoring. The numerical event tolerance was not widened after
+discrepancies were found.
+
+\section{Visible protocol corrections}\label{sec:corrections}
+
+\begin{table}[t]
+\caption{Corrections completed before confirmation. None changed a primary endpoint,
+classification threshold, model class, or conclusion rule.}
+\label{tab:corrections}
+\begin{tabular}{@{}p{0.12\textwidth}p{0.33\textwidth}p{0.45\textwidth}@{}}
+\toprule
+ID & Trigger & Resolution \\
+\midrule
+DEV-001 & Derivative candidates could be assigned one cycle late. & Anchor one positive
+derivative maximum to each interval ending at a local voltage peak. \\
+DEV-002 & Late chaotic divergence prevented Hindmarsh--Rose refinement over the initial
+record. & Retain a 500-unit discard and shorten duration from 2,000 to 1,500 units. \\
+DEV-003 & An unquantified anti-alias guard and support mismatch could create false misses. &
+Use a 0.001 impulse-tail criterion and common recorded support. \\
+DEV-004 & Configured phase count and error budget were not consumed. & Make both inputs
+authoritative and record the common analytic phase construction. \\
+\botrule
+\end{tabular}
+\end{table}
+
+\section{Sensitivity analyses}\label{sec:sensitivities}
+
+\subsection{Guarded sampling-grid phase}
+
+The original factorial benchmark and 0.005 normalized-q95 category rule were frozen before
+execution. The support-policy and cutoff analyses were added only after independent audit;
+the append-only amendment recorded the outcomes already visible and classified both as
+post hoc robustness work before the guarded result was computed.
+
+For each canonical trajectory, sampling mode, and output interval, all eight phase traces
+were generated from one dense reference. Anti-alias filtering was applied to the complete
+dense trajectory before downsampling, with the frozen quantitative settling exclusion. If
+$[a_\phi,b_\phi]$ was the valid sampling support at phase $\phi$, common support was
+\begin{equation}
+ I^\cap_\theta=\left[\max_\phi a_\phi,\min_\phi b_\phi\right].
+\end{equation}
+With merge window $w_{\rm merge}$ and interspike intervals from the merged dense
+\Code{vpeak_quadratic} reference anchors, the frozen context guard and evaluation interval
+were
+\begin{align}
+ g_\theta&=\max\!\left(2\Delta,w_{\rm merge},
+                 \max_i\operatorname{ISI}^{\rm ref}_i\right),\\
+ I^{\rm eval}_\theta
+   &=\left[I^\cap_{\rm start}+g_\theta,
+            I^\cap_{\rm stop}-g_\theta\right).
+\end{align}
+Filtering, detection, and merging used complete valid phase-specific support; event times
+were censored to the fixed half-open evaluation interval only afterward. A cell with an
+empty or insufficient interval, or fewer than two reference anchors, was rejected rather
+than assigned a smaller guard.
+
+Every phase record stored sampling-support start and stop, filter guard, detection-support
+start and stop, evaluation start and stop, detector-context guard, merge window, support
+and edge policies, evaluation inclusion, grid-phase fraction, and grid-origin offset. The
+primary identifiers were
+\Code{guarded_common_evaluation_after_detection},
+\Code{retain_full_detection_context_then_half_open_evaluation}, and
+\Code{left_closed_right_open}.
+
+The guarded analysis produced \ResultGridPhaseEvaluations\ phase-pair records. Relative
+to phase zero, \ResultGuardedPhaseCanonicalChanged/\ResultGridPhaseCanonicalTotal\ baseline
+pair-strata changed classification at another phase, without a prespecified numerical
+target. Event-set-discordant counts ranged from
+\ResultGuardedPhaseCanonicalDiscordantMin\ to
+\ResultGuardedPhaseCanonicalDiscordantMax. All
+\ResultGridPhaseCanonicalCellsMin/\ResultCanonicalCells\ cells retained at least one such
+pair at every phase. Independent implementations agreed exactly on 5,376 event-set rows,
+18,816 pair rows, and the summary projection.
+
+\subsection{Native support, common crop, and classification cutoff}
+
+Native phase-dependent recorded support changed
+\ResultNativePhaseCanonicalChanged/\ResultGridPhaseCanonicalTotal\ baseline pair-strata,
+exactly replaying the earlier 84-row diagnostic. Intersecting and cropping each trace
+before detection changed \ResultCropPhaseCanonicalChanged/\ResultGridPhaseCanonicalTotal,
+exactly replaying the 53-row audit diagnostic. These policies alter detector context and
+therefore define different estimands; neither diagnostic was a target for the guarded
+implementation.
+
+The native phase-zero replay checked exactly: 84 sampled-trajectory checksums; both event
+counts for each of 672 convention evaluations; and, for 2,352 pairs, matched-pair count,
+classification, q95 absolute shift, and unmatched fraction. Every check passed. No claim
+of replaying unspecified ``all metrics'' is made.
+
+Reclassification at cutoffs 0.005, 0.01, 0.02, 0.05, and 0.10 retained the priority
+event-set discordant, non-evaluable, timing-discordant, then within tolerance. Dense
+timing-discordant counts were \ResultDenseCutoffFive, \ResultDenseCutoffTen,
+\ResultDenseCutoffTwenty, \ResultDenseCutoffFifty, and \ResultDenseCutoffHundred;
+sampled counts were \ResultSampledCutoffFive, \ResultSampledCutoffTen,
+\ResultSampledCutoffTwenty, \ResultSampledCutoffFifty, and
+\ResultSampledCutoffHundred. Event-set-discordant and non-evaluable counts remained 0 and
+0 in dense data and 308 and 94 in sampled data. The checksummed row artifact contains
+12,600 row-by-cutoff classifications, and an independent reconstruction reconciled every
+count.
+
+\subsection{Exploratory edge censor}
+
+For sampled strata, an unmatched primary-ledger operation was ignored only when its sole
+event lay within an inclusive 0.25 reference-ISI band of either analysis-window edge. No
+events were rematched. The rule retained
+\ResultEdgeCensorCanonicalSampledEventSetDiscordant/\ResultCanonicalSampledPairs\ event-set-discordant
+sampled rows and such an outcome in
+\ResultEdgeCensorCanonicalCellsEventSetDiscordant/\ResultCanonicalCells\ canonical cells.
+
+\subsection{Operand-aware numerical boundaries}
+
+Every stored binary64 operand $x$ was expanded to
+$[\operatorname{nextafter}(x,-\infty),\operatorname{nextafter}(x,+\infty)]$. Arithmetic and
+the linear 95th percentile used outward intervals. A timing classification required the
+percentile lower bound to exceed the threshold upper bound; overlap or equality stayed on
+the within-tolerance side. The audit changed \ResultBoundaryPrimaryChanged\ analytic point
+rows and \ResultBoundaryCanonicalChanged/\ResultBoundaryCanonicalRows\ canonical rows. It
+was specified after semantic unblinding and does not replace the frozen scalar ledger.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figure_s1_worst_pair_envelope.pdf}
+\caption{Intentionally conservative worst-pair envelope. Each cell is the most discordant
+category among 28 convention pairs in one dense or sampled stratum. This is an existence
+summary, not the proportion of pairs, neurons, or laboratories that disagree.}
+\label{fig:envelope}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figure_s2_timing_sampling.pdf}
+\caption{Matched-event q95 and unmatched-event fraction by output interval. q95 is
+conditional on the primary matcher; interval bars are descriptive finite-design summaries.}
+\label{fig:q95}
+\end{figure}
+
+\section{Endpoint coverage and constructed controls}\label{sec:endpoints}
+
+The post-confirmatory burst audit applied the frozen rule to all eight primary event sets
+in each of 150 operating strata. It found
+\ResultBurstPositiveEventSets/\ResultBurstEventSets\ positive event sets and
+\ResultBurstEventSetsWithShortISI/\ResultBurstEventSets\ containing even one ISI at or
+below the cutoff. The \ResultBurstChangedPairs/\ResultBurstEvaluablePairs\ matched-label
+result is therefore an all-negative coverage limitation;
+\ResultBurstUnavailablePairs\ pair rows were structurally unavailable.
+
+The analytic phase-shift control evaluated \ResultPRCPhaseCount\ phases. Peak timestamps
+were \ResultPRCPeakType\ and middle-threshold timestamps were \ResultPRCMidType; the RMS
+and maximum differences were \ResultPRCRMSDifference\ and \ResultPRCMaxDifference\ ms.
+A separate exact paired-train control reversed its van Rossum ranking at all three frozen
+kernel scales. These are constructed existence controls, not canonical-neuron PRCs,
+network synchrony prevalence estimates, or biological validation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figure_s3_constructed_controls.pdf}
+\caption{Constructed downstream controls. The phase-shift waveform and exact paired trains
+establish possibility under their constructions; they do not estimate biological
+prevalence.}
+\label{fig:controls}
+\end{figure}
+
+\bibliography{references}
+
+\end{document}

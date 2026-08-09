@@ -1,0 +1,143 @@
+{
+  "analysis_id": "PA-001B",
+  "artifact_status": "POST_CONFIRMATORY_ROBUSTNESS",
+  "audit_reconciliation": {
+    "expected_timing_discordant": {
+      "dense": {
+        "0.005": 124,
+        "0.01": 101,
+        "0.02": 68,
+        "0.05": 32,
+        "0.10": 9
+      },
+      "sampled": {
+        "0.005": 1585,
+        "0.01": 1366,
+        "0.02": 1000,
+        "0.05": 456,
+        "0.10": 120
+      }
+    },
+    "mismatches": [],
+    "passed": true
+  },
+  "cutoffs": [
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+  ],
+  "decision_rule": {
+    "equality": "within_tolerance",
+    "event_set_and_non_evaluable_states": "reconstructed independently from count-change, unmatched-event, and matched-pair fields",
+    "precedence": [
+      "event_set_discordant",
+      "non_evaluable",
+      "timing_discordant",
+      "within_tolerance"
+    ],
+    "timing_discordant": "q95_normalized_isi > cutoff"
+  },
+  "denominators": {
+    "canonical_rows": 2520,
+    "dense_rows": 168,
+    "row_cutoff_evaluations": 12600,
+    "sampled_rows": 2352
+  },
+  "input_run_id": "confirmatory-20260729T231645.375807Z",
+  "interpretation_boundary": "This post-confirmatory finite-design sensitivity varies only the normalized matched-event q95 reporting cutoff. Event-set discordance and structural non-evaluability are invariant by construction, and q95 remains conditioned on the frozen matcher.",
+  "monotonicity_checks": {
+    "dense": {
+      "timing_discordant_nonincreasing": true,
+      "within_tolerance_nondecreasing": true
+    },
+    "sampled": {
+      "timing_discordant_nonincreasing": true,
+      "within_tolerance_nondecreasing": true
+    }
+  },
+  "post_hoc": true,
+  "question": "How does the canonical pairwise partition change when the strict normalized matched-event q95 cutoff varies from 0.005 to 0.10?",
+  "schema_version": 1,
+  "scope_by_cutoff": {
+    "dense": {
+      "0.005": {
+        "denominator": 168,
+        "event_set_discordant": 0,
+        "non_evaluable": 0,
+        "timing_discordant": 124,
+        "within_tolerance": 44
+      },
+      "0.01": {
+        "denominator": 168,
+        "event_set_discordant": 0,
+        "non_evaluable": 0,
+        "timing_discordant": 101,
+        "within_tolerance": 67
+      },
+      "0.02": {
+        "denominator": 168,
+        "event_set_discordant": 0,
+        "non_evaluable": 0,
+        "timing_discordant": 68,
+        "within_tolerance": 100
+      },
+      "0.05": {
+        "denominator": 168,
+        "event_set_discordant": 0,
+        "non_evaluable": 0,
+        "timing_discordant": 32,
+        "within_tolerance": 136
+      },
+      "0.10": {
+        "denominator": 168,
+        "event_set_discordant": 0,
+        "non_evaluable": 0,
+        "timing_discordant": 9,
+        "within_tolerance": 159
+      }
+    },
+    "sampled": {
+      "0.005": {
+        "denominator": 2352,
+        "event_set_discordant": 308,
+        "non_evaluable": 94,
+        "timing_discordant": 1585,
+        "within_tolerance": 365
+      },
+      "0.01": {
+        "denominator": 2352,
+        "event_set_discordant": 308,
+        "non_evaluable": 94,
+        "timing_discordant": 1366,
+        "within_tolerance": 584
+      },
+      "0.02": {
+        "denominator": 2352,
+        "event_set_discordant": 308,
+        "non_evaluable": 94,
+        "timing_discordant": 1000,
+        "within_tolerance": 950
+      },
+      "0.05": {
+        "denominator": 2352,
+        "event_set_discordant": 308,
+        "non_evaluable": 94,
+        "timing_discordant": 456,
+        "within_tolerance": 1494
+      },
+      "0.10": {
+        "denominator": 2352,
+        "event_set_discordant": 308,
+        "non_evaluable": 94,
+        "timing_discordant": 120,
+        "within_tolerance": 1830
+      }
+    }
+  },
+  "source_ledger": {
+    "path": "results/derived/confirmatory-20260729T231645.375807Z/pairwise_comparisons.csv",
+    "sha256": "dd832a4d6909c9b6702e33caf42311adb86f9829be085c46cb0e8f81c40121ff"
+  }
+}

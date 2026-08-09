@@ -1,0 +1,59 @@
+schema_version: 1
+run_kind: confirmatory
+master_seed: 13013
+calibration:
+  source_run_id: pilot-20260729T230417.933593Z
+  source_manifest_sha256: fd5e32eafeabdc4d32d5a51c80d95246515d81f059612ebaa6bedff2a36d05ae
+  source_code_commit: 1e1cc14f008c6c3dc2d9f5749171b52e0e4c6a71
+  independent_event_tolerance: 0.0030000000000143245
+models:
+  analytic: [transverse, asymmetric, grazing, close_doublet, shape_only_prc]
+  hodgkin_huxley: [near_threshold, tonic]
+  morris_lecar: [near_threshold, tonic]
+  izhikevich: [regular_spiking]
+  hindmarsh_rose: [bursting]
+  synthetic_pair: [ranking_reversal_control]
+conventions:
+  - vth_low_root
+  - vth_mid_root
+  - vth_high_root
+  - vth_mid_grid
+  - vth_mid_linear
+  - vpeak_quadratic
+  - dvdt_peak_quadratic
+  - dvdt_threshold_linear
+derivative_thresholds:
+  "analytic:transverse": 15.707937429397498
+  "analytic:asymmetric": 20.94388977701938
+  "analytic:grazing": 9.42476245763828
+  "analytic:close_doublet": 157.0537953906418
+  "hodgkin_huxley:near_threshold": 43.031491821332565
+  "hodgkin_huxley:tonic": 43.89791239501099
+  "morris_lecar:near_threshold": 1.7302175991377227
+  "morris_lecar:tonic": 2.0542184188118884
+  "izhikevich:regular_spiking": 67.10531901414178
+  "hindmarsh_rose:bursting": 0.39270543050901524
+detector_tolerances:
+  "analytic:transverse": 0.0030000000000143245
+  "analytic:asymmetric": 0.0030000000000143245
+  "analytic:grazing": 0.0030000000000143245
+  "analytic:close_doublet": 0.0030000000000143245
+  "hodgkin_huxley:near_threshold": 0.0030000000000143245
+  "hodgkin_huxley:tonic": 0.0030000000000143245
+  "morris_lecar:near_threshold": 0.0030000000000143245
+  "morris_lecar:tonic": 0.0030000000000143245
+  "izhikevich:regular_spiking": 0.0030000000000143245
+  "hindmarsh_rose:bursting": 0.0030000000000143245
+sample_intervals_physical_ms: [0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0]
+sample_intervals_model_time: [0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0]
+sample_modes: [point, antialias]
+antialias_settling_l1_fraction: 0.001
+prc_phases: 16
+prc_error_budget: 1.0e-6
+burst_cutoff_isi_fraction: 0.5
+burst_min_spikes: 3
+bootstrap_draws: 5000
+max_workers: 4
+limits:
+  cpu_hours: 20
+  artifact_gb: 5

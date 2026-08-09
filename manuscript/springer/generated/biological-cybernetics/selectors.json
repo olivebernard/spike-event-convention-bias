@@ -1,0 +1,139 @@
+{
+  "analysis_id": "BC-FIGURES-001",
+  "figure1": {
+    "classification_map": {
+      "non_evaluable": "non_evaluable",
+      "safe": "within_tolerance",
+      "timing_sensitive": "timing_discordant",
+      "unsafe": "event_set_discordant"
+    },
+    "contrast_families": {
+      "localization_only": [
+        "vth_mid_grid__vs__vth_mid_linear",
+        "vth_mid_root__vs__vth_mid_grid",
+        "vth_mid_root__vs__vth_mid_linear"
+      ],
+      "predicate_or_feature": [
+        "dvdt_peak_quadratic__vs__dvdt_threshold_linear",
+        "vpeak_quadratic__vs__dvdt_peak_quadratic",
+        "vpeak_quadratic__vs__dvdt_threshold_linear",
+        "vth_high_root__vs__dvdt_peak_quadratic",
+        "vth_high_root__vs__dvdt_threshold_linear",
+        "vth_high_root__vs__vpeak_quadratic",
+        "vth_high_root__vs__vth_mid_grid",
+        "vth_high_root__vs__vth_mid_linear",
+        "vth_low_root__vs__dvdt_peak_quadratic",
+        "vth_low_root__vs__dvdt_threshold_linear",
+        "vth_low_root__vs__vpeak_quadratic",
+        "vth_low_root__vs__vth_mid_grid",
+        "vth_low_root__vs__vth_mid_linear",
+        "vth_mid_grid__vs__dvdt_peak_quadratic",
+        "vth_mid_grid__vs__dvdt_threshold_linear",
+        "vth_mid_grid__vs__vpeak_quadratic",
+        "vth_mid_linear__vs__dvdt_peak_quadratic",
+        "vth_mid_linear__vs__dvdt_threshold_linear",
+        "vth_mid_linear__vs__vpeak_quadratic",
+        "vth_mid_root__vs__dvdt_peak_quadratic",
+        "vth_mid_root__vs__dvdt_threshold_linear",
+        "vth_mid_root__vs__vpeak_quadratic"
+      ],
+      "threshold_level_definition": [
+        "vth_low_root__vs__vth_high_root",
+        "vth_low_root__vs__vth_mid_root",
+        "vth_mid_root__vs__vth_high_root"
+      ]
+    },
+    "partition_rule": "localization-only and threshold-level use the six explicit pair IDs; predicate/feature is the exact complement in the 28-pair inventory",
+    "scope": "canonical rows only; dense and sampled displayed separately"
+  },
+  "figure2a": {
+    "candidate_rule": "canonical rows whose frozen source class is safe or timing_sensitive",
+    "curve_rule": "empirical survival S(x) = finite-design fraction with exact stored q95_normalized_isi > x; step drops at every observed value",
+    "curve_source_rows": {
+      "dense": 168,
+      "sampled": 1950
+    },
+    "cutoffs": [
+      "0.005",
+      "0.01",
+      "0.02",
+      "0.05",
+      "0.10"
+    ],
+    "denominator_rule": "fixed timing-eligible finite-design rows within scope",
+    "exceedance_rule": "exact stored decimal q95_normalized_isi > cutoff",
+    "interpretation": "empirical finite-design fraction only; no inferential interpretation"
+  },
+  "figure2b": {
+    "candidate_rule": "all 2,352 canonical pair-strata at each policy and phase",
+    "metric": "count of source classification unsafe (event-set-discordant)",
+    "phases": [
+      "0",
+      "0.125",
+      "0.25",
+      "0.375",
+      "0.5",
+      "0.625",
+      "0.75",
+      "0.875"
+    ],
+    "policies": [
+      {
+        "display_policy": "guarded",
+        "policy_id": "guarded_common_evaluation_after_detection"
+      },
+      {
+        "display_policy": "native",
+        "policy_id": "native_phase_dependent_recorded_window"
+      },
+      {
+        "display_policy": "crop-first",
+        "policy_id": "intersect_and_crop_before_detection"
+      }
+    ]
+  },
+  "figure3": {
+    "dense_max_q95": {
+      "rule": "filter canonical dense rows with nonempty q95_normalized_isi; maximize exact stored decimal q95_normalized_isi; break ties lexicographically by (cell_id, stratum_id, pair_id)",
+      "selected_row_key": {
+        "cell_id": "morris_lecar:near_threshold",
+        "pair_id": "vth_low_root__vs__vpeak_quadratic",
+        "run_id": "confirmatory-20260729T231645.375807Z",
+        "stratum_id": "dense_reference"
+      },
+      "selected_value": "0.17857343872022566",
+      "tie_count_at_extreme": 1
+    },
+    "sampled_max_unmatched": {
+      "rule": "filter canonical sampled source-classification unsafe rows; maximize exact stored decimal unmatched_fraction; break ties lexicographically by (cell_id, stratum_id, pair_id)",
+      "selected_row_key": {
+        "cell_id": "hindmarsh_rose:bursting",
+        "pair_id": "vth_high_root__vs__dvdt_peak_quadratic",
+        "run_id": "confirmatory-20260729T231645.375807Z",
+        "stratum_id": "antialias:1"
+      },
+      "selected_value": "1",
+      "tie_count_at_extreme": 134
+    }
+  },
+  "online_resources": {
+    "figure_s1": {
+      "masked_non_evaluable_encoding": "x over any evaluable aggregate containing a masked non-evaluable pair",
+      "scope": "locked 10-cell by 15-stratum worst-pair envelope",
+      "source": "manuscript/generated/figure_s1_worst_pair_envelope_source.csv"
+    },
+    "figure_s2": {
+      "scope": "locked 10-cell by 15-stratum timing and sampling summary",
+      "source": "manuscript/generated/figure_s2_timing_sampling_source.csv",
+      "summary_rule": "raw cell values with group median and IQR"
+    },
+    "figure_s3": {
+      "scope": "locked constructed phase-response and synchrony controls",
+      "sources": [
+        "manuscript/generated/figure3_prc_source.csv",
+        "manuscript/generated/figure3_synchrony_source.csv"
+      ]
+    }
+  },
+  "schema_version": 1
+}

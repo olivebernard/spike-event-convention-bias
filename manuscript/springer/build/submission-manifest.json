@@ -1,0 +1,107 @@
+{
+    "schema_version":  1,
+    "status":  "VALIDATED_SPRINGER_SOURCE",
+    "document_class":  "sn-jnl",
+    "options":  [
+                    "pdflatex",
+                    "iicol",
+                    "sn-mathphys-ay"
+                ],
+    "files":  [
+                  {
+                      "bytes":  351926,
+                      "path":  "figure_s1_worst_pair_envelope.eps",
+                      "sha256":  "3823e587a1423bd02e5f112ed3ba8da42d2d8ab4a139bdb678a1345d227f4d01"
+                  },
+                  {
+                      "bytes":  66738,
+                      "path":  "figure_s1_worst_pair_envelope.pdf",
+                      "sha256":  "4157eb652c33315a787ada71bf530ff5cd8374239c5e52174916d47507c796c5"
+                  },
+                  {
+                      "bytes":  296535,
+                      "path":  "figure_s2_timing_sampling.eps",
+                      "sha256":  "f9a6cc347c0fe26680bcd90c3cd840be5feadc92c403c77036ae2378b6c7932e"
+                  },
+                  {
+                      "bytes":  68202,
+                      "path":  "figure_s2_timing_sampling.pdf",
+                      "sha256":  "e3cba0530bec8729036783343a2ec3af1226673e80f1f11d7e4c9bc1d7d3cd87"
+                  },
+                  {
+                      "bytes":  146389,
+                      "path":  "figure_s3_constructed_controls.eps",
+                      "sha256":  "835d8a7012f05b85f83b53311b0d4863e65d6774a2da646e4d81a26ff8b1951f"
+                  },
+                  {
+                      "bytes":  40386,
+                      "path":  "figure_s3_constructed_controls.pdf",
+                      "sha256":  "f83f7cee4afb4eb0d6a84633552e52a1ba31d87c4cc9dd5bb6cc2404bd54a2f8"
+                  },
+                  {
+                      "bytes":  301308,
+                      "path":  "figure1_operating_map.eps",
+                      "sha256":  "c6b7b7f363b72e40160635696d1fb3a4183afa658cf640a2c49f3da4c4e52153"
+                  },
+                  {
+                      "bytes":  66360,
+                      "path":  "figure1_operating_map.pdf",
+                      "sha256":  "bc9fb83330a894cf71a79cae10a5e2c114d9e0d63ffc4f35a3f2cd924724dc37"
+                  },
+                  {
+                      "bytes":  177878,
+                      "path":  "figure2_cutoff_support.eps",
+                      "sha256":  "2eea40ab84f2a40e8636f01c188ad7a7e767ae87085337dad3a29feb8a352b58"
+                  },
+                  {
+                      "bytes":  49980,
+                      "path":  "figure2_cutoff_support.pdf",
+                      "sha256":  "a8fbdd1c7b4f40ada9a6253af3dc5e5aa79faecd5315950c9bdf0e3b6b6fa4de"
+                  },
+                  {
+                      "bytes":  148858,
+                      "path":  "figure3_event_examples.eps",
+                      "sha256":  "d49e1cb600962e39aef3bc8aadb645ee2dba346054fe6d1d5ec69faa1d73232f"
+                  },
+                  {
+                      "bytes":  38052,
+                      "path":  "figure3_event_examples.pdf",
+                      "sha256":  "c873126723eb9a3116f2c4d65ec29f7123384cfa2762440039093bc80dde4120"
+                  },
+                  {
+                      "bytes":  264147,
+                      "path":  "online-resource.pdf",
+                      "sha256":  "994d137232ca1cc67c10741e10e5fcd101c6fa95be40d1534beba2e194faefcb"
+                  },
+                  {
+                      "bytes":  19422,
+                      "path":  "online-resource.tex",
+                      "sha256":  "bd150b5da605367421268a412bc8a20609e0e712a1fd1721b0e9a2e8453933ae"
+                  },
+                  {
+                      "bytes":  11340,
+                      "path":  "references.bib",
+                      "sha256":  "7ff01230bac3a450d8ea9b245c38cb53663e771124d966445e16c2df097a06de"
+                  },
+                  {
+                      "bytes":  55857,
+                      "path":  "sn-jnl.cls",
+                      "sha256":  "36d0c3273a59d48dc6a9c7b080dfa1ec50dc10229d8751568d1f2e490ffa5ecc"
+                  },
+                  {
+                      "bytes":  285834,
+                      "path":  "sn-manuscript.pdf",
+                      "sha256":  "b9672f37d405cadd57a6a6d41701ff5a257feeb2236c9e63fda8dad80c27ab83"
+                  },
+                  {
+                      "bytes":  48002,
+                      "path":  "sn-manuscript.tex",
+                      "sha256":  "0bd0758a69c506c15a2f95fc4e1922b681dc990af91dfbf7e1e15be581ff0759"
+                  },
+                  {
+                      "bytes":  64023,
+                      "path":  "sn-mathphys-ay.bst",
+                      "sha256":  "6a2306683997db76b5e58190acea4dac360c742044114f6a923a4380fbab9008"
+                  }
+              ]
+}

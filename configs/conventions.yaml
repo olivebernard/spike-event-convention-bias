@@ -1,0 +1,28 @@
+schema_version: 1
+merge_windows:
+  physical_ms: 1.0
+  hindmarsh_model_time: 2.0
+thresholds:
+  physical_mV: {low: -20.0, mid: 0.0, high: 20.0}
+  hindmarsh_model_voltage: {low: 0.0, mid: 0.5, high: 1.0}
+derivative_threshold:
+  pilot_rule: 0.2 * median_reference_event_peak_derivative
+  confirmatory_requirement: numeric_value_frozen_per_model
+burst_rule:
+  max_within_burst_isi_fraction: 0.5
+  boundary: inclusive
+  min_spikes: 3
+  non_burst_label: -1
+sampling:
+  antialias_filter: butterworth_order_6_zero_phase
+  cutoff_target_nyquist_fraction: 0.4
+  settling_l1_fraction: 0.001
+matching:
+  primary_isi_fraction: 0.25
+  sensitivity_isi_fraction: 0.10
+van_rossum_tau_isi_fraction:
+  primary: 0.05
+  sensitivity: [0.02, 0.10]
+materiality:
+  timing_sensitive_isi_fraction: 0.01
+  timing_sensitive_metric_scale_fraction: 0.10

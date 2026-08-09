@@ -1,0 +1,22 @@
+{
+  "analysis_id": "PA-001B",
+  "artifact_status": "POST_CONFIRMATORY_ROBUSTNESS",
+  "generator": {
+    "path": "validation/timing_cutoff_sensitivity.py",
+    "sha256": "4ccb1d1d55b4688d753c38a042a7d59062b760b54c3a7d8e44ed85ae885c7e1b"
+  },
+  "input_checksums": {
+    "results/derived/confirmatory-20260729T231645.375807Z/pairwise_comparisons.csv": "dd832a4d6909c9b6702e33caf42311adb86f9829be085c46cb0e8f81c40121ff"
+  },
+  "input_run_id": "confirmatory-20260729T231645.375807Z",
+  "output_checksums": {
+    "row_classifications.csv": "cfcf049bd17c1e678b49333060be8138c130c50f11ece6efe5e2965db4177848",
+    "scope_by_cutoff.csv": "5c5440c0d033f6a9681f0b33324d0f03d7e53313674781d69b373125124edbf2",
+    "summary.json": "b354ea4e90f9e1e8fd1ac821d9dd8363bfde0fd22400994ac09edd9af541f1bb"
+  },
+  "reproduction_commands": {
+    "check": "uv run python validation/timing_cutoff_sensitivity.py --check",
+    "write": "uv run python validation/timing_cutoff_sensitivity.py --write"
+  },
+  "schema_version": 1
+}

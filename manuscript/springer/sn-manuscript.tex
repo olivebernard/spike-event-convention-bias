@@ -1,0 +1,777 @@
+% Springer Nature journal manuscript source.
+% Target: Biological Cybernetics full Research category; live portal label to be confirmed.
+% Template: official Springer Nature article template, version 3.1 (December 2024).
+% Retrieve sn-jnl.cls and sn-mathphys-ay.bst with fetch_springer_template.ps1.
+\documentclass[pdflatex,iicol,sn-mathphys-ay]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{textcomp}
+\usepackage{xcolor}
+
+\theoremstyle{thmstyleone}
+\newtheorem{lemma}{Lemma}
+
+\newcommand{\Code}[1]{\texttt{\detokenize{#1}}}
+% Snapshot of checksum-governed scalar outputs; source manifests are named below.
+\newcommand{\ResultConfiguredCells}{12}
+\newcommand{\ResultCompleteCells}{12}
+\newcommand{\ResultFailedCells}{0}
+\newcommand{\ResultPairRows}{4,200}
+\newcommand{\ResultCanonicalCells}{6}
+\newcommand{\ResultCanonicalDensePairs}{168}
+\newcommand{\ResultCanonicalDenseSafe}{44}
+\newcommand{\ResultCanonicalDenseTimingSensitive}{124}
+\newcommand{\ResultCanonicalDenseEventSetDiscordant}{0}
+\newcommand{\ResultCanonicalDenseNonEvaluable}{0}
+\newcommand{\ResultCanonicalDenseQMedian}{0.0155}
+\newcommand{\ResultCanonicalDenseQNinetyFifth}{0.1067}
+\newcommand{\ResultCanonicalDenseQMax}{0.1786}
+\newcommand{\ResultCanonicalSampledPairs}{2,352}
+\newcommand{\ResultCanonicalSampledSafe}{365}
+\newcommand{\ResultCanonicalSampledTimingSensitive}{1,585}
+\newcommand{\ResultCanonicalSampledEventSetDiscordant}{308}
+\newcommand{\ResultCanonicalSampledNonEvaluable}{94}
+\newcommand{\ResultCanonicalCellsSampledEventSetDiscordant}{6}
+\newcommand{\ResultCanonicalDenseTighterMatcherEventSetDiscordant}{9}
+\newcommand{\ResultLocalizationDensePairs}{18}
+\newcommand{\ResultLocalizationDenseSafe}{18}
+\newcommand{\ResultLocalizationSampledPairs}{252}
+\newcommand{\ResultLocalizationSampledSafe}{177}
+\newcommand{\ResultLocalizationSampledTimingSensitive}{57}
+\newcommand{\ResultLocalizationSampledEventSetDiscordant}{0}
+\newcommand{\ResultLocalizationSampledNonEvaluable}{18}
+\newcommand{\ResultThresholdDensePairs}{18}
+\newcommand{\ResultThresholdDenseSafe}{2}
+\newcommand{\ResultThresholdDenseTimingSensitive}{16}
+\newcommand{\ResultThresholdSampledPairs}{252}
+\newcommand{\ResultThresholdSampledSafe}{11}
+\newcommand{\ResultThresholdSampledTimingSensitive}{183}
+\newcommand{\ResultThresholdSampledEventSetDiscordant}{48}
+\newcommand{\ResultThresholdSampledNonEvaluable}{10}
+% Post-audit support-policy results: results/robustness/grid-phase-support/manifest.json.
+\newcommand{\ResultGridPhaseEvaluations}{18,816}
+\newcommand{\ResultGuardedPhaseCanonicalChanged}{38}
+\newcommand{\ResultGridPhaseCanonicalTotal}{2,352}
+\newcommand{\ResultGuardedPhaseDiscordantMin}{262}
+\newcommand{\ResultGuardedPhaseDiscordantMax}{284}
+\newcommand{\ResultNativePhaseCanonicalChanged}{84}
+\newcommand{\ResultCropPhaseCanonicalChanged}{53}
+\newcommand{\ResultGridPhaseCanonicalCellsMin}{6}
+\newcommand{\ResultEdgeCensorCanonicalCellsEventSetDiscordant}{4}
+\newcommand{\ResultEdgeCensorCanonicalSampledEventSetDiscordant}{243}
+\newcommand{\ResultBurstEventSets}{1,200}
+\newcommand{\ResultBurstPositiveEventSets}{0}
+\newcommand{\ResultBurstEventSetsWithShortISI}{0}
+\newcommand{\ResultBoundaryCanonicalRows}{2,520}
+\newcommand{\ResultBoundaryCanonicalChanged}{0}
+\newcommand{\ResultRerunSelectedCells}{12}
+\newcommand{\ResultRerunBitwiseCells}{12}
+\newcommand{\ResultRerunGate}{PASS}
+\newcommand{\ResultRunID}{\nolinkurl{confirmatory-20260729T231645.375807Z}}
+\newcommand{\ResultCodeCommit}{\nolinkurl{ee2f2ba712e105ba6c624398d79d9c10157a5d53}}
+% Post-audit cutoff results: results/robustness/timing-cutoff-sensitivity/manifest.json.
+\newcommand{\ResultDenseCutoffFive}{124}
+\newcommand{\ResultDenseCutoffTen}{101}
+\newcommand{\ResultDenseCutoffTwenty}{68}
+\newcommand{\ResultDenseCutoffFifty}{32}
+\newcommand{\ResultDenseCutoffHundred}{9}
+\newcommand{\ResultSampledCutoffFive}{1,585}
+\newcommand{\ResultSampledCutoffTen}{1,366}
+\newcommand{\ResultSampledCutoffTwenty}{1,000}
+\newcommand{\ResultSampledCutoffFifty}{456}
+\newcommand{\ResultSampledCutoffHundred}{120}
+
+\hypersetup{
+  pdftitle={Event conventions and finite sampling shape spike-time measurements in fixed neuronal trajectories},
+  pdfauthor={G. Blake Pierpoint; Olivier Bernard; Yichen Liu},
+  pdfsubject={Fixed-trajectory benchmark of spike-event conventions and finite sampling},
+  pdfkeywords={spike timing, event detection, output sampling, computational neuroscience}
+}
+
+\begin{document}
+
+\title[Event conventions and finite sampling]{Event conventions and finite sampling shape
+spike-time measurements in fixed neuronal trajectories}
+
+\author*[1,4]{\fnm{G. Blake} \sur{Pierpoint}}\email{gpierpo1@jh.edu}
+\author[2,4]{\fnm{Olivier} \sur{Bernard}}
+\author[3,4]{\fnm{Yichen} \sur{Liu}}
+
+\affil*[1]{\orgdiv{Department of Biomedical Engineering, Whiting School of Engineering},
+  \orgname{Johns Hopkins University}, \orgaddress{\street{3400 North Charles Street},
+  \city{Baltimore}, \state{Maryland}, \postcode{21218}, \country{USA}}}
+\affil[2]{\orgdiv{UFR PhITEM (Physics, Engineering, Earth, Environment, Mechanics)},
+  \orgname{Universit\'e Grenoble Alpes}, \orgaddress{\street{230 rue de la Physique},
+  \city{Saint-Martin-d'H\`eres}, \postcode{38400}, \country{France}}}
+\affil[3]{\orgdiv{Department of Computer Science and Engineering},
+  \orgname{Shanghai Jiao Tong University}, \orgaddress{\street{800 Dongchuan Road},
+  \city{Shanghai}, \postcode{200240}, \country{China}}}
+\affil[4]{\orgname{Weyl Center for Mathematical Physics},
+  \orgaddress{\street{1235 Pennsylvania Avenue SE, Suite 1294},
+  \city{Washington}, \state{DC}, \postcode{20003}, \country{USA}}}
+
+\abstract{Spike times are operational measurements: every timestamp depends on an event
+predicate, a localization rule, and the sampled waveform presented to the detector. We
+isolated these choices from neuronal dynamics by applying eight prespecified voltage-,
+peak-, and derivative-based conventions to fixed analytic or numerical trajectories from
+four canonical neuronal model families. Under the original
+recorded-window rule and order-preserving matcher, 0/168 dense canonical convention-pair
+comparisons were event-set-discordant, whereas 308/2,352 sampled canonical pair-strata were
+event-set-discordant and 94 were non-evaluable. Sampled event-set discordance occurred in
+predicate- or threshold-changing contrasts but not in same-threshold localization-only
+contrasts. Matched-event normalized 95th-percentile shifts formed a continuous
+distribution: as the reporting cutoff increased from 0.005 to 0.10 reference median
+interspike intervals, timing-discordant counts fell from 124 to 9 for dense pairs and from
+1,585 to 120 for sampled pairs. The 0.005 cutoff was the original operational rule, not a
+natural boundary. After independent audit, a post hoc guarded common-evaluation analysis
+found phase-dependent category changes in 38/2,352 baseline pair-strata across eight grid
+phases; two independent implementations agreed exactly. Native-window and crop-first
+sensitivities changed 84 and 53 pair-strata, respectively. The frozen burst endpoint was
+never positive, marking a coverage limitation rather than robustness evidence. These
+results define a finite operating map, not a biologically unique spike
+time or population prevalence. Reproducible analyses should report event, localization,
+matching, sampling, filtering, support, and edge conventions together.}
+
+\keywords{spike timing, event detection, output sampling, computational neuroscience,
+measurement convention, reproducibility}
+
+\maketitle
+
+\noindent\textbf{Corresponding author:} G. Blake Pierpoint,
+\href{mailto:gpierpo1@jh.edu}{gpierpo1@jh.edu},
+telephone +1 202 809 8046.\\
+\textbf{ORCID:} G. Blake Pierpoint,
+\href{https://orcid.org/0000-0001-8288-8549}{0000-0001-8288-8549}; Olivier Bernard,
+\href{https://orcid.org/0009-0007-0177-1607}{0009-0007-0177-1607}; Yichen Liu,
+\href{https://orcid.org/0009-0005-2367-1493}{0009-0005-2367-1493}.
+
+\section{Introduction}\label{sec:introduction}
+
+A recorded ``spike time'' is not a property of a voltage trajectory until an event
+predicate and timestamp rule are specified. Upward threshold crossing, first-above-sample
+time, a local voltage maximum, and a derivative feature can all be defensible, but they
+answer different operational questions. Biological action-potential onset can itself be
+definition-dependent, and threshold estimators can disagree
+\citep{Sekerli2004,PlatkiewiczBrette2010,Yi2025APThreshold}. Here we instead isolate the
+measurement semantics applied to an already fixed trajectory. Finite spike-time precision
+in discretized dynamics and explicit peak-time semantics for active spikes are established
+prior art \citep{CessacVieville2008,KirstTimme2009}.
+
+Precise off-grid event localization is well studied in time-driven simulation
+\citep{Morrison2007,Hanuschkin2010,Krishnan2018}. Downstream analyses then consume the
+extracted timestamps: phase-response analyses use event-time shifts
+\citep{Gutkin2005,TorbenNielsenComparison2010}, and exponential-kernel spike-train distance
+depends directly on the event set \citep{vanRossum2001}. Sampling-frequency effects on
+spike phase and vector strength, including peak-versus-threshold timing, have been
+quantified \citep{AshidaCarr2010}; added or deleted spikes and detection thresholds also
+affect synchrony measures \citep{Ciba2020}. Configurable feature software and community
+formats expose parts of this measurement interface
+\citep{Mandge2026eFEL,NWBEventDetection}, but they do not supply a controlled propagation
+map for alternative conventions on the same waveform.
+
+Prior work therefore establishes that individual detection, sampling, and representation
+choices can move or suppress events. The unresolved question here is how those choices
+propagate through a complete event-extraction and spike-train analysis pipeline when the
+underlying trajectory is held fixed. Although the present study analyzes voltage
+trajectories rather than extracellular spike sorting, analogous operational choices occur
+upstream of extracellular spike trains in waveform detection, thresholding, and feature
+extraction \citep{Quiroga2004}. We use that analogy only to delimit scope, not to infer
+spike-sorting performance.
+
+These strands of work resolve different parts of the problem. Numerical event-location
+studies ask how accurately a specified mathematical event can be recovered. Experimental
+sampling studies ask how acquisition bandwidth and sample interval perturb a recorded
+feature. Spike-train metrics assume that an event sequence has already been constructed
+and quantify relations between sequences. In routine analysis those stages are composed,
+but their assumptions are rarely stated together. A timestamp is often stored as a direct
+measurement. It is instead the output of a predicate, a localization rule, a merge rule, a
+sampling grid, and an edge policy. The resulting
+ambiguity is especially important for comparisons in which one convention changes only
+where an event is localized while another changes what qualifies as an event.
+
+We asked: holding a continuous trajectory fixed, under which model-regime and
+output-sampling conditions do common event conventions remain interoperable, exceed a
+declared timing tolerance, or change event sets and selected downstream quantities? The
+contribution is a bounded eight-convention fixed-trajectory matrix, paired estimands, and a
+linked reporting profile. It does not claim that thresholds, interpolation, sampling, or
+detector errors matter for the first time; identify a biologically unique spike time; or
+estimate population prevalence.
+
+Four questions organize the study. First, when dense fixed trajectories are well resolved,
+which contrasts preserve event correspondence and differ only in timestamp? Second, which
+contrasts become event-set-discordant after finite sampling? Third, how much of the timing
+result depends on the declared classification cutoff rather than the continuous shift
+distribution? Fourth, when the sampling-grid phase is varied, how much depends on the
+support and edge estimand? Answering these questions within one paired design makes the
+output an operating map for a specified computational measurement pipeline, not a ranking
+of detectors or a recommendation that one convention replace all others.
+
+\section{Mathematical and computational methods}\label{sec:methods}
+
+\subsection{Branched observation and event framework}\label{sec:framework}
+
+Let $x:[t_0,t_1]\rightarrow\mathbb{R}^d$ be a fixed neuronal trajectory, with voltage as
+the observed component. The parameter tuple $\theta=(\Delta,\phi,s,I,\eta)$ collects the
+output interval, grid phase, sampling mode, evaluation support, and preprocessing/edge
+policy. The observation operator $O_\theta$ applies those choices. An event convention $E_c$
+maps the observed waveform to the ordered finite spike-time sequence
+\begin{equation}
+  S_{c,\theta}=E_c\!\left(O_\theta[x]\right)
+  =(t^{(c,\theta)}_1,\ldots,t^{(c,\theta)}_{n_{c,\theta}}).
+  \label{eq:branch}
+\end{equation}
+Pairwise convention agreement and downstream quantities branch from this sequence:
+\begin{align}
+  D_{c,c',\theta}
+    &=M_\rho\!\left(S_{c,\theta},S_{c',\theta}\right), \\
+  Y_{c,\theta}&=F\!\left(S_{c,\theta}\right), \qquad
+  \Delta Y_{c,c',\theta}
+    =H\!\left(Y_{c,\theta},Y_{c',\theta}\right),
+  \label{eq:branched-outputs}
+\end{align}
+where $M_\rho$ is the declared matcher, $F$ is a spike-train functional, and $H$ compares
+two downstream values. Thus the matcher is not inserted upstream of firing rate,
+synchrony, phase, or spike-train distance. Within each pairwise contrast we hold $x$ and
+$\theta$ fixed and vary $c$, or hold $x$ and $c$ fixed and vary a declared component of
+$\theta$.
+
+\begin{lemma}[Cardinality preservation under observable, isolated events]
+Fix $x$ and $\theta$. Suppose two localization rules use the same event predicate; every
+predicate event is represented by one unique observed bracket and no additional bracket
+is introduced; events are transverse; and their separation is sufficient that the common
+merge rule does not combine distinct brackets under either localization. Then the two
+derived event sets have equal cardinality and may differ only in their localized
+timestamps.
+\end{lemma}
+\begin{proof}
+The unique-bracket assumption gives a one-to-one correspondence between predicate events
+and observed brackets. Each localization rule assigns exactly one timestamp to every
+bracket. Transversality makes the bracketed event well defined, and the isolation
+assumption makes the common merge operation cardinality-preserving. Both localized
+sequences therefore contain one timestamp per predicate event, although the two timestamps
+assigned to a bracket need not coincide.
+\end{proof}
+
+Practically, the contrapositive is diagnostic rather than causal: an event-cardinality
+difference shows that at least one shared-predicate, observability, uniqueness,
+transversality, isolation, or merge assumption failed. Dense same-threshold localization
+contrasts probe the timestamp-only case. Threshold- and predicate-changing contrasts do
+not satisfy the shared-predicate premise, while finite sampling can remove or create an
+observed bracket and thereby violate observability. The framework therefore explains why
+timestamp shifts and event-set changes are distinct outcomes of the same measurement
+interface.
+
+The distinction is also relevant to downstream interpretation. Equal cardinality does not
+guarantee that a declared matcher will retain every correspondence, because a localized
+shift can exceed its admissible substitution radius. Conversely, equal counts can conceal
+different event identities. We therefore distinguish three levels: predicate-level
+cardinality, matcher-level correspondence, and functional output. The reported
+event-set-discordant category combines count changes, unmatched events, and prespecified
+categorical reversals, while the continuous timing summaries are conditional on matched
+events. No one level is used as a surrogate for the others.
+
+\subsection{Frozen design and event conventions}\label{sec:design}
+
+The estimand was the paired difference between two event conventions applied to the same
+checksummed trajectory. The design included four closed-form waveform controls and fixed
+references from Hodgkin--Huxley, Morris--Lecar, Izhikevich, and Hindmarsh--Rose models
+\citep{HodgkinHuxley1952,MorrisLecar1981,RenaultThieullenTrelat2018,Izhikevich2003,HindmarshRose1984}.
+No experimental recordings, stochastic channels, or population sample were used.
+The Morris--Lecar model used a frozen parameter tuple. Morris and Lecar identify the model
+family; Renault et al. document use of the complete tuple, but we do not attribute the
+tuple's origin or an excitability class to either source. The tested currents were
+author-specified; Online Resource~1 lists every value.
+
+The canonical neuronal portion comprised two Hodgkin--Huxley currents, two
+Morris--Lecar currents, one regular-spiking Izhikevich current, and one bursting
+Hindmarsh--Rose current. The four analytic waveforms were controls with known event
+structure rather than additional biological model strata. Each canonical cell was crossed
+with one dense reference stratum and 14 sampled strata (seven output intervals by two
+sampling modes), and each stratum contained all 28 unordered pairs of the eight
+conventions. The pair-stratum, not an event or a matched-event pair, was the row-level unit
+of the operating map. Rows share trajectories and are not independent population samples.
+
+Continuous systems were integrated with SciPy DOP853 and dense output at initial relative
+tolerance $10^{-10}$, component-scaled absolute tolerance, and model-specific maximum
+steps \citep{Virtanen2020SciPy}. Stored reference spacing was 0.002~ms for physical-time
+models and 0.005 model-time units for Hindmarsh--Rose. Two refinements tightened tolerance
+and halved maximum step and output spacing. Acceptance required that the final
+middle-threshold event-time change decrease and fall below
+$10^{-4}\min(\widetilde{\mathrm{ISI}},s_m)$, where $s_m$ is the fixed metric scale. This is
+an event-time probe, not a full-state convergence claim.
+
+Table~\ref{tab:conventions} lists the eight frozen convention families. They were selected
+to span event-predicate, threshold, and timestamp-localization choices rather than to
+exhaust the detector space; the merge rule was common across conventions. Physical-voltage
+thresholds were $-20$, 0, and $+20$~mV; Hindmarsh--Rose thresholds were 0, 0.5, and 1
+model-voltage unit. The derivative threshold was calibrated within each model--regime cell
+and frozen numerically before confirmation.
+
+\begin{table*}[t]
+\caption{Prospectively frozen event conventions. Root localization uses a shape-preserving
+cubic reconstruction of stored high-resolution samples and a bracketed Brent root.}
+\label{tab:conventions}
+\begin{tabular}{@{}p{0.22\textwidth}p{0.43\textwidth}p{0.25\textwidth}@{}}
+\toprule
+Identifier & Event predicate & Timestamp localization \\
+\midrule
+\nolinkurl{vth_low_root} & upward low-voltage crossing & bracketed root \\
+\nolinkurl{vth_mid_root} & upward middle-voltage crossing & bracketed root \\
+\nolinkurl{vth_high_root} & upward high-voltage crossing & bracketed root \\
+\nolinkurl{vth_mid_grid} & first at/above sample after below & sample time \\
+\nolinkurl{vth_mid_linear} & middle-voltage crossing & linear interpolation \\
+\nolinkurl{vpeak_quadratic} & local voltage maximum & three-point quadratic vertex \\
+\nolinkurl{dvdt_peak_quadratic} & positive derivative maximum before voltage peak & quadratic vertex \\
+\nolinkurl{dvdt_threshold_linear} & upward derivative-level crossing & linear interpolation \\
+\botrule
+\end{tabular}
+\end{table*}
+
+Output intervals were 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, and 1.0~ms, with the same
+numeric values in Hindmarsh--Rose model time. Point sampling retained interpolated values
+on a phase-zero grid. The anti-aliased branch first applied a sixth-order zero-phase
+Butterworth filter with cutoff 0.4 times the target Nyquist frequency. Both edges were
+excluded until remaining causal impulse-response $L_1$ mass was at most 0.001 of its total;
+dense and sampled events were compared on common recorded support.
+
+Point sampling and anti-aliased sampling were retained as separate observation operators,
+not pooled replicates. The former isolates discretization and localization effects on an
+interpolated output grid. The latter additionally asks how the frozen low-pass operation
+and its settling exclusion change observability. Phase zero was used in the original
+factorial benchmark. The later eight-phase analysis shifted the grid origin by fractions
+$0,1/8,\ldots,7/8$ of the output interval while holding the dense trajectory and every
+other declared factor fixed.
+
+\subsection{Matcher and original recorded-window rule}\label{sec:matcher}
+
+For ordered event sequences $a_i$ and $b_j$, a dynamic program assigned substitution cost
+\begin{equation}
+  c_{ij}=\frac{|a_i-b_j|}{0.25\,\widetilde{\mathrm{ISI}}}
+  \label{eq:matcher}
+\end{equation}
+and insertion/deletion cost 1. Substitution cost at least 1 was forbidden. A prespecified
+sensitivity used 0.10 instead of 0.25. The original rule retained events exactly on either
+analysis-window boundary and compared only the common support produced by the recorded
+guard.
+
+Outcomes were signed and absolute shift, matched-event 95th-percentile absolute shift
+(q95), q95 divided by reference median ISI, unmatched-event fraction, counts, rate, median
+ISI, van Rossum distance, phase locking, and a narrow constructed phase-shift control.
+Each pair-stratum was event-set-discordant if counts differed, any event was unmatched, or
+a prespecified category reversed. With no matched or unmatched event it was non-evaluable.
+Otherwise it was timing-discordant if q95 exceeded 1\% of reference ISI or 10\% of the
+fixed metric scale. Because that scale was $0.05\widetilde{\mathrm{ISI}}$, the effective
+strict timing threshold was $0.005\widetilde{\mathrm{ISI}}$; equality remained within
+tolerance. These are benchmark categories, not safety classifications. Continuous q95 and
+unmatched fraction are reported alongside categories because q95 is conditional on the
+primary matcher.
+
+The priority rule matters when interpreting totals. A row with an unmatched event remains
+event-set-discordant regardless of the q95 among its retained matches, and a row without a
+defined matched-event distribution is not assigned an artificial timing value. Thus the
+cutoff sweep changes only rows that are timing-eligible after the higher-priority states
+have been reconstructed. This preserves a common denominator for the operating map while
+avoiding the claim that a small matched-event shift compensates for a deleted or inserted
+event.
+
+\subsection{Protocol amendment and post-confirmatory analyses}\label{sec:audits}
+
+Before confirmation, four documented corrections anchored derivative candidates to a
+cycle, shortened the late Hindmarsh--Rose record after refinement divergence, quantified
+the anti-alias guard and common support, and made configured phase-count and error-budget
+inputs authoritative. None changed a primary endpoint, classification threshold, model
+class, or conclusion rule.
+
+The original factorial benchmark and primary category rule were prospectively frozen; the
+grid-support and timing-cutoff analyses were added after independent audit and are reported
+as post hoc robustness analyses. Before computing their results, the append-only amendment
+recorded the triggering findings, outcomes already visible, exact new policies, and
+affected claims and artifacts. The original immutable pair ledger was not rewritten.
+
+The amendment also recorded what was already known. The native-window phase calculation
+had produced the 84-row diagnostic, and the independent audit's crop-first reconstruction
+had produced 53. Those values motivated a clearer support policy but were not acceptance
+targets. The guarded policy was frozen as an estimand before its output was computed, and
+the two implementations were compared only after both complete artifacts existed. We call
+the result post hoc because the scientific question arose from inspection of the original
+analysis, even though the revised policy itself preceded its numerical result.
+
+The cutoff analysis reclassified that ledger at strict normalized-q95 cutoffs 0.005, 0.01,
+0.02, 0.05, and 0.10, preserving priority as event-set discordant, non-evaluable,
+timing-discordant, then within tolerance. For the guarded phase policy, all eight
+phase-specific traces came from one dense reference; anti-alias filtering preceded
+downsampling on complete support. We intersected their valid sampling supports and set
+the detector-context guard to
+\begin{equation}
+ g_\theta=\max\!\left(2\Delta,w_{\mathrm{merge}},
+              \max_i \operatorname{ISI}^{\mathrm{ref}}_i\right).
+ \label{eq:guard}
+\end{equation}
+The fixed evaluation interval was the half-open common-support interval after removing
+$g_\theta$ from each end. Detection and merging used each complete valid phase trace;
+only afterward were localized events retained inside the evaluation interval. Empty or
+too-short guarded cells were rejected rather than assigned a smaller guard. Native
+phase-dependent support and crop-to-common-support before detection were separate
+sensitivities. Two independently written implementations were required to agree exactly
+on event sets, pair records, and summaries after a frozen scientific projection.
+
+Phase-zero replay was deliberately bounded to the sampled-trajectory checksum, both
+convention event counts, matched-pair count, pair classification, q95 absolute shift, and
+unmatched fraction. The analysis did not claim replay of unspecified ``all metrics.'' An
+operand-aware outward-interval audit tested binary64 comparison boundaries. A post hoc
+edge censor ignored an unmatched operation only when its sole event lay within an
+inclusive 0.25-ISI band of a sampled-window edge, without rematching.
+
+\subsection{Reproducibility and AI disclosure}\label{sec:reproducibility}
+
+The matrix was analyzed as a complete finite design. Every cell and all 28 convention
+pairs per stratum were retained; no $p$ value or population-prevalence claim was made. Two
+event implementations and independent model/reference calculations were cross-compared on
+analytic controls, deterministic randomized waveforms, matching boundaries, metric
+identities, reset handling, and refined trajectories. Run \ResultRunID\ at commit
+\ResultCodeCommit\ completed \ResultCompleteCells/\ResultConfiguredCells\ configured cells
+with \ResultFailedCells\ failures. Canonical JSON artifacts and manifests record code,
+configuration, environment, trajectory, and artifact SHA-256 digests. A governed rerun
+reproduced \ResultRerunBitwiseCells/\ResultRerunSelectedCells\ selected cell artifacts
+bitwise and passed its prespecified gate (\ResultRerunGate).
+
+All reported proportions are therefore descriptive fractions of the enumerated design.
+Bootstrap calculations retained in the repository use model--regime cells, rather than
+events or convention-pair rows, as resampling units, but they are not used here to imply a
+target population. Central manuscript scalars are defined as LaTeX macros adjacent to
+their source-manifest identifiers; figure manifests bind selectors, row keys, input
+checksums, generated source tables, and vector outputs. This separation permits a reader
+to audit a number without treating the manuscript PDF as its primary data source.
+
+OpenAI Codex (versions 5.5 and 5.6) assisted with software development, testing, analysis
+scaffolding, consistency checks, literature organization, and language editing. Tool and
+model identifiers were recorded where exposed in the project AI-use log. AI systems are
+not authors. Final inspection of code, equations, sources, results, figures, tables, and
+prose remains a human-author responsibility.
+
+\section{Results}\label{sec:results}
+
+\subsection{Dense and sampled event sets}\label{sec:dense-sampled}
+
+The validated analysis contained \ResultPairRows\ pair-stratum records. Under the primary
+matcher, the \ResultCanonicalDensePairs\ dense canonical comparisons comprised
+\ResultCanonicalDenseSafe\ within-tolerance and \ResultCanonicalDenseTimingSensitive\
+timing-discordant rows, with \ResultCanonicalDenseEventSetDiscordant\ event-set-discordant and
+\ResultCanonicalDenseNonEvaluable\ non-evaluable rows. Thus the dense references changed
+matched timestamps but not canonical event multiplicity or correspondence under the
+primary rule. The tighter matcher instead classified
+\ResultCanonicalDenseTighterMatcherEventSetDiscordant/\ResultCanonicalDensePairs\ dense comparisons as
+event-set-discordant, all in Morris--Lecar.
+
+Finite sampling changed the operating boundary. Among \ResultCanonicalSampledPairs\
+sampled canonical comparisons, \ResultCanonicalSampledSafe\ were within tolerance,
+\ResultCanonicalSampledTimingSensitive\ were timing-discordant,
+\ResultCanonicalSampledEventSetDiscordant\ were event-set-discordant, and
+\ResultCanonicalSampledNonEvaluable\ were non-evaluable under the original recorded-window
+rule.
+
+This difference separates temporal localization from event observability. In the dense
+canonical strata, convention changes frequently moved matched times far enough to cross
+the operational timing cutoff, yet none changed event-set correspondence under the
+primary matcher. In the sampled strata, the same fixed trajectories produced all four
+outcomes: within tolerance, timing discordance, event-set discordance, and
+non-evaluability. The comparison is paired at the trajectory and observation-stratum
+level; it does not attribute the sampled result to different neuronal dynamics.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figure1_operating_map.pdf}
+\caption{Canonical pairwise results by contrast family under the primary 0.25-ISI matcher.
+Segment widths are within-family percentages and labels are finite-design row counts.
+Within-tolerance, timing-discordant, event-set-discordant, and non-evaluable are operational
+categories. Cells are finite-design contrasts, not empirical probabilities.}
+\label{fig:operating-map}
+\end{figure*}
+
+\subsection{Localization versus predicate and threshold}\label{sec:mechanism}
+
+All \ResultLocalizationDensePairs\ same-middle-threshold localization-only dense
+comparisons were within tolerance. Their sampled rows comprised
+\ResultLocalizationSampledSafe\ within-tolerance, \ResultLocalizationSampledTimingSensitive\
+timing-discordant, \ResultLocalizationSampledEventSetDiscordant\ event-set-discordant, and
+\ResultLocalizationSampledNonEvaluable\ non-evaluable outcomes out of
+\ResultLocalizationSampledPairs. By contrast, root-based threshold-level comparisons
+contained \ResultThresholdDenseSafe\ within-tolerance and
+\ResultThresholdDenseTimingSensitive\ timing-discordant dense rows out of
+\ResultThresholdDensePairs, then \ResultThresholdSampledSafe\ within-tolerance,
+\ResultThresholdSampledTimingSensitive\ timing-discordant,
+\ResultThresholdSampledEventSetDiscordant\ event-set-discordant, and
+\ResultThresholdSampledNonEvaluable\ non-evaluable sampled rows out of
+\ResultThresholdSampledPairs. Localization alone therefore did not generate canonical
+event-set discordance; predicate and threshold changes interacted more strongly with
+finite sampling in this matrix.
+
+The localization-only family is the closest empirical counterpart of the lemma's shared
+predicate premise. It contained no event-set-discordant row in either the 18 dense or 252
+sampled canonical comparisons, although 57 sampled rows exceeded the timing rule and 18
+were non-evaluable. Threshold-level comparisons violate the shared-predicate premise and
+produced 48 sampled event-set-discordant rows. Predicate-or-feature contrasts contributed
+the remaining 260 sampled event-set-discordant rows. These counts do not prove that every
+future localization-only implementation preserves correspondence; they identify where
+the failures occurred in the frozen matrix and are consistent with the lemma's stated
+conditions.
+
+\subsection{Continuous q95 and classification-cutoff sensitivity}\label{sec:q95}
+
+Across dense canonical pairs, normalized q95 had median \ResultCanonicalDenseQMedian,
+finite-design 95th percentile \ResultCanonicalDenseQNinetyFifth, and maximum
+\ResultCanonicalDenseQMax. These continuous values are more portable than a category name:
+the primary matcher excludes substitutions separated by at least 0.25 ISI, unmatched
+events enter a separate criterion, and the timing cutoff is a declared operating rule.
+At cutoffs 0.005, 0.01, 0.02, 0.05, and 0.10 reference median ISI, the dense
+timing-discordant counts were \ResultDenseCutoffFive, \ResultDenseCutoffTen,
+\ResultDenseCutoffTwenty, \ResultDenseCutoffFifty, and \ResultDenseCutoffHundred; sampled
+counts were \ResultSampledCutoffFive, \ResultSampledCutoffTen,
+\ResultSampledCutoffTwenty, \ResultSampledCutoffFifty, and
+\ResultSampledCutoffHundred. Event-set-discordant and non-evaluable states were held fixed
+by category priority. The original 0.005 rule is therefore one declared operating point
+on a continuous finite-design distribution, not an empirical discontinuity.
+
+Figure~\ref{fig:cutoff-support}a makes the distinction visible. The curve falls at the
+observed q95 values rather than at the five reporting thresholds, so adjacent cutoff
+counts are summaries of one empirical distribution. The sampled curve lies above the
+dense curve through much of the tested range among timing-eligible rows, but this panel
+does not include the 308 event-set-discordant or 94 non-evaluable sampled rows. Reading the
+curve together with those higher-priority categories prevents a conditional timing
+distribution from being mistaken for the complete effect of sampling.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figure2_cutoff_support.pdf}
+\caption{Post-audit robustness results. \textbf{a}, Empirical exceedance curves for
+normalized matched-event q95 in the finite canonical design, with the five classification
+cutoffs marked; the ordinate is a finite-design fraction, not a population probability.
+Event-set-discordant and non-evaluable rows are reported separately because q95 is
+conditional on retained matches. \textbf{b}, Phase-specific counts of
+event-set-discordant canonical pair-strata under guarded common evaluation (primary),
+native phase-dependent support, and common-crop-before-detection (sensitivities).}
+\label{fig:cutoff-support}
+\end{figure*}
+
+\subsection{Guarded grid-phase, native-support, and crop sensitivities}\label{sec:support}
+
+The guarded policy generated \ResultGridPhaseEvaluations\ phase-pair records. Relative to
+phase zero, \ResultGuardedPhaseCanonicalChanged/\ResultGridPhaseCanonicalTotal\ baseline
+pair-strata changed category at one or more other phases; this number had no target before
+execution. Phase-specific event-set-discordant counts ranged from
+\ResultGuardedPhaseDiscordantMin\ to \ResultGuardedPhaseDiscordantMax. Two independently
+written implementations agreed exactly on 5,376 event-set records, 18,816 pair records,
+and the summary projection, with zero mismatches.
+
+The guarded phase-specific event-set-discordant count varied from 262 to 284 of 2,352.
+This range shows that phase can affect which sampled pair-strata cross the event-set rule,
+but it is not the same quantity as the 38 baseline rows that changed category relative to
+phase zero. Figure~\ref{fig:cutoff-support}b therefore plots the phase-specific counts and
+labels each policy with its distinct changed-row total. The common evaluation duration
+removes phase-dependent exposure time from the guarded comparison, while detecting on the
+complete valid trace preserves the neighboring context used by interpolation, peak, and
+merge operations.
+
+The native phase-dependent recorded-window sensitivity changed
+\ResultNativePhaseCanonicalChanged/\ResultGridPhaseCanonicalTotal\ baseline pair-strata,
+reproducing the original 84-row diagnostic. Cropping to common support before detection
+changed \ResultCropPhaseCanonicalChanged/\ResultGridPhaseCanonicalTotal, reproducing the
+53-row audit diagnostic. Their disagreement with the guarded result reflects different
+support and edge estimands, not alternative estimates of one latent population quantity
+(Fig.~\ref{fig:cutoff-support}b).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figure3_event_examples.pdf}
+\caption{Detector-level examples selected by locked deterministic rules. The dense example
+is the evaluable canonical pair with maximum normalized q95; the sampled example is the
+canonical event-set-discordant pair with maximum unmatched fraction. Ties are resolved by
+lexicographic ordering of prespecified row keys. The examples illustrate mechanisms and
+are not additional estimands.}
+\label{fig:event-examples}
+\end{figure*}
+
+\subsection{Edge sensitivity and the qualified six-cell result}\label{sec:edge}
+
+Under the primary boundary rule, every canonical model--current cell contained at least
+one event-set-discordant pair at every tested phase; this reduced to four of six cells
+under the edge-censoring sensitivity. This is a worst-pair existence statement over a
+finite factorial grid, not a prevalence estimate and not a claim that all pairs or
+intervals disagree. The post hoc edge censor reduced event-set-discordant sampled rows to
+\ResultEdgeCensorCanonicalSampledEventSetDiscordant/\ResultCanonicalSampledPairs\ and retained a
+sampled event-set-discordant outcome in
+\ResultEdgeCensorCanonicalCellsEventSetDiscordant/\ResultCanonicalCells\ cells. Partial cycles at
+recorded edges therefore explain part, but not all, of the primary result.
+
+The operand-aware interval audit changed
+\ResultBoundaryCanonicalChanged/\ResultBoundaryCanonicalRows\ canonical classifications,
+so binary64 comparison boundaries did not explain the canonical pattern. That audit was
+specified after semantic unblinding and remains a post-confirmatory sensitivity.
+
+\subsection{Burst endpoint as an all-negative coverage limitation}\label{sec:burst}
+
+The frozen burst rule required at least three events connected by ISIs no greater than
+$0.5\widetilde{\mathrm{ISI}}$. Its independent coverage audit found
+\ResultBurstPositiveEventSets/\ResultBurstEventSets\ primary event sets with a positive
+call and \ResultBurstEventSetsWithShortISI/\ResultBurstEventSets\ with even one ISI at or
+below the cutoff. The null matched-label comparison therefore never tested a positive
+state. It cannot support burst robustness and is retained only as an explicit endpoint
+coverage failure.
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Spike time as a measurement interface}\label{sec:interface}
+
+The results separate two effects that are often collapsed into one timestamp column. On a
+resolved trajectory, changing the event definition can shift matched timestamps while
+leaving event correspondence intact. After finite observation, the same convention
+contrast can also alter which events remain detectable. Because all detectors within a
+stratum consumed the same checksummed trajectory, neither result implies a change in the
+underlying neuronal dynamics.
+
+This observation-operator view is useful because it locates the source of disagreement
+without declaring one timestamp ontologically correct. A low-threshold crossing, a
+voltage peak, and a derivative feature refer to different portions of an action-potential
+waveform. Their separation can carry biological information, for example about onset or
+waveform shape, while still creating incompatibility if files or analyses label them all
+simply as ``spike time.'' The practical requirement is therefore semantic: investigators
+should state which waveform feature is represented and which observation pipeline made it
+observable.
+
+The lemma supplies a limited invariance principle. When the predicate is shared and every
+event has one isolated observable bracket, localization changes cardinality neither before
+nor after an invariant merge. The dense and localization-only results illustrate that
+regime. Finite sampling weakens the bracket correspondence: a narrow excursion may fall
+between samples, two features may no longer be isolated, or filtering and edge handling
+may change the available context. Event-set discordance is consequently evidence that at
+least one premise failed, not proof of which individual mechanism caused the failure in
+every row.
+
+\subsection{Consequences for downstream analysis}\label{sec:consequences}
+
+Matched-event q95, unmatched fraction, and event count should be interpreted jointly. A
+correspondence rule bounds the distribution of retained shifts, while insertions and
+deletions affect distances, rates, phases, and other downstream quantities through a
+different route. Constructed phase-shift and paired-train controls in Online Resource~1
+show that propagation can reverse a prespecified categorical conclusion, but those
+controls establish possibility only; they do not estimate the frequency of such reversals
+in biological neurons or networks.
+
+The distinction matters for common scientific summaries. Firing rate depends directly on
+event count and observation duration; a pure localization shift need not change it. Phase
+and synchrony measures can change under smaller shifts because their reference cycles or
+coincidence windows introduce additional scales. Kernel distances respond to both shifts
+and insertions or deletions, but in different ways. An analysis that reports only a mean
+time difference can therefore miss unmatched events, whereas a count comparison can miss
+systematic temporal displacement. Joint reporting of q95, unmatched fraction, counts, and
+the matching rule is a compact way to preserve these distinctions.
+
+The constructed controls demonstrate logical propagation, not empirical effect size. They
+show that an event-definition change can move a phase-response classification or reverse a
+paired-train distance ordering under frozen examples. Whether such reversals occur in a
+particular experiment depends on waveform bandwidth, acquisition hardware, biological
+variability, reference phase, analysis kernel, and the conventions actually used. The
+appropriate next empirical study would apply prospectively declared alternatives to raw
+or minimally processed recordings, not infer prevalence from the deterministic matrix
+reported here.
+
+\subsection{Reporting requirements}\label{sec:reporting}
+
+Reproducible spike-time reporting should name the event quantity, level and direction;
+timestamp localization; sample interval and grid origin; resampling or filter method and
+parameters; retained support and edge handling; refractory or merge rule; correspondence
+rule; timestamp reference frame; and uncertainty or tolerance. This profile complements
+NWB, NeuroML, SONATA, eFEL, and simulator metadata
+\citep{NWBEventDetection,Gleeson2010NeuroML,Dai2020SONATA,Mandge2026eFEL,Stimberg2019}; it
+is not proposed as a replacement or universal data standard.
+
+Support and edge policy deserve the same status as threshold and localization. A detector
+may need samples before an evaluation start to identify a crossing bracket, on both sides
+of a candidate to localize a peak, or outside a retained interval to apply a merge rule.
+Cropping before detection and censoring after detection are therefore different
+operations. Recording sampling support, detection support, evaluation support, guard
+width, and half-open or closed inclusion makes that distinction reproducible. The guarded
+analysis illustrates one defensible policy; it is not asserted to be universally optimal
+for online, causal, or hardware-triggered detection.
+
+\subsection{Limitations}\label{sec:limitations}
+
+This is a fixed deterministic design over four canonical model families, selected regimes,
+four analytic waveforms, eight conventions, seven output intervals, two sampled pipelines,
+and declared correspondence rules. It contains no experimental recordings, channel noise,
+adaptive biological threshold dynamics, or population sampling. Middle-root refinement
+does not establish full-state or every-feature convergence. The 0.25-ISI matcher and timing
+cutoff are operating rules, not natural constants. q95 is conditional on retained matches.
+The anti-alias analysis uses one zero-phase Butterworth pipeline; causal acquisition
+filters and other cutoffs may differ. Guard, native support, cropping, and partial cycles
+define different estimands. The edge censor, interval arithmetic, support-policy phase
+sweeps, and cutoff sweep were post-audit or post-confirmatory robustness analyses, not
+prospectively frozen endpoints. The six-cell statement is a worst-pair existence result.
+Constructed downstream controls do not establish biological prevalence, and the
+all-negative burst endpoint cannot support robustness. Finally, the finite literature
+review cannot prove absence of unindexed prior work.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Event conventions produced measurable timing differences on fixed dense neuronal
+trajectories without changing canonical event sets under the primary matcher. Finite
+sampling introduced event-set discordance and non-evaluability, particularly when
+predicate or threshold changed; localization-only contrasts were more stable. Grid phase
+and edge handling altered the detailed operating map. These findings support joint
+reporting of the event definition and the observation, matching, support, and tolerance
+rules that turn a trajectory into timestamps. They do not identify a unique biological
+spike time, certify a detector, or estimate population prevalence.
+
+\backmatter
+
+\bmhead{Supplementary information}
+Online Resource~1 contains model equations and parameters, detector and matcher details,
+reference-refinement and validation scope, protocol corrections, sensitivity analyses,
+finite-design endpoint coverage, and constructed downstream controls.
+
+\section*{Declarations}
+
+\bmhead{Funding}
+This research did not receive any specific grant from funding agencies in the public,
+commercial, or not-for-profit sectors.
+
+\bmhead{Competing interests}
+The authors declare that they have no known competing financial interests or personal
+relationships that could have appeared to influence the work reported in this paper.
+
+\bmhead{Ethics approval}
+Not applicable. This work involved no human participants, animals, personal data, or
+clinical data.
+
+\bmhead{Consent to participate}
+Not applicable.
+
+\bmhead{Consent for publication}
+Not applicable.
+
+\bmhead{Data availability}
+No external datasets were used. Version 1.1.0 code and artifacts are archived at
+\url{https://doi.org/10.5281/zenodo.21855370} and mirrored at
+\url{https://github.com/olivebernard/spike-event-convention-bias}.
+
+\bmhead{Code availability}
+Source, configurations, immutable manifests, generated artifacts, and reproduction scripts
+are included in the versioned release. The Python 3.12 environment is locked. Software is
+licensed under BSD-3-Clause. Generated machine-readable data and non-manuscript
+reproducibility documentation are licensed under CC BY 4.0; manuscript text, article PDFs,
+and publication figures are excluded from that data/documentation grant.
+
+\bmhead{Author contributions}
+G. Blake Pierpoint: Conceptualization (lead), Methodology (lead), Software (lead),
+Validation (lead), Project administration (lead), Writing -- original draft (lead), and
+Writing -- review \& editing (lead). Olivier Bernard: Conceptualization (supporting),
+Methodology (supporting), Software (supporting), Validation (supporting), Writing --
+original draft (supporting), and Writing -- review \& editing (supporting). Yichen Liu:
+Software (supporting) and Validation (supporting).
+
+\bibliography{references}
+
+\end{document}

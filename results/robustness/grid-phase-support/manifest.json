@@ -1,0 +1,28 @@
+{
+  "amendment_freeze_commits": [
+    "f9de82998a771b361f53ec6d94219099c7aa365a",
+    "f1c09bd22be68668fc1bd6d3105719dd777e7973"
+  ],
+  "artifact_status": "POST_AUDIT_ROBUSTNESS",
+  "generator": {
+    "path": "validation/grid_support_sensitivity.py",
+    "sha256": "eb530407e390e27ba10d0a70771adafb071d479aaef78b77e771246708a8d6a9"
+  },
+  "input_checksums": {
+    "configs/confirmatory.yaml": "45872203971c2db6274d38c92bfb7e94f6da4c2bc9137c0e24455b9bf6433f05",
+    "configs/frozen/confirmatory-20260729/models.yaml": "351666317d9dbc69dcad3a5874777b57c7ce883633e8af065e4cd22baca847a9",
+    "governance/PROTOCOL_AMENDMENTS.md": "1e1526fbd3f00f6bbe037a04ac48ddc3910c2174ca7d30674dd688a5853d4ddc",
+    "results/raw/confirmatory-20260729T231645.375807Z/manifest.json": "5723be1cdc22f813cd595de64e50eb056143daf66b6649b840cfd3ebe2110304",
+    "src/spikebias/events.py": "aa6193edcbeae0a669be892669ce9f1cadb1acd726768f4e11f3aaba8dec4597",
+    "src/spikebias/runner.py": "4c4cff69164cb93ec898316d5a7a7e5303af6c8830c10194bd12d7524bf33a0d",
+    "src/spikebias/sampling.py": "93bff2eb9cb1ffdad31b22dc83cf54b90d51bef6348b2b6506fb8cc592a72f4e"
+  },
+  "input_run_id": "confirmatory-20260729T231645.375807Z",
+  "output_checksums": {
+    "grid_phase_event_sets.csv": "ecd847a7de6406b21c4cb82cc77ea18139add9f6d5f6e8c6fe9328bf60540c79",
+    "grid_phase_pairwise.csv": "c1c7bcb618fcdb15d91cfa46ae6a048cbdcb0b6c9701feffb9fc03e56e8dbabb",
+    "summary.json": "2f49a6ec7529bb0e15568d88fda90729194ccdad597aeffd48fc9f1a950fa005"
+  },
+  "reproduction_command": "uv run python validation/grid_support_sensitivity.py --write",
+  "schema_version": 1
+}

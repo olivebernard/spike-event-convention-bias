@@ -1,0 +1,68 @@
+{
+  "event_definition": "upward voltage crossing",
+  "threshold_and_direction": {
+    "quantity": "voltage",
+    "value": 0.0,
+    "unit": "mV",
+    "direction": "upward"
+  },
+  "localization": {
+    "method": "sampled PCHIP reconstruction plus bracketed Brent root",
+    "implementation": "spikebias 0.1.0 vth_mid_root at Git commit ee2f2ba712e105ba6c624398d79d9c10157a5d53",
+    "boundary_behavior": "below-to-at-or-above bracket followed by strict exceedance"
+  },
+  "output_grid": {
+    "mode": "antialias",
+    "interval": 0.01,
+    "unit": "ms",
+    "grid_origin": {
+      "value": 0.0,
+      "unit": "ms",
+      "reference": "trajectory time origin"
+    },
+    "grid_alignment": "origin plus integer multiples of interval",
+    "preprocessing": {
+      "method": "filter_then_sample",
+      "implementation": "SciPy 1.18.0 scipy.signal.sosfiltfilt with axis=-1, padtype='odd', and padlen=None",
+      "filter_family": "Butterworth low-pass",
+      "filter_order": 6,
+      "cutoff": {
+        "value": 0.4,
+        "reference": "target-grid Nyquist frequency"
+      },
+      "phase_behavior": "zero phase",
+      "settling_guard": "exclude each edge until remaining causal impulse-response L1 mass is at most 0.001",
+      "edge_extension": "odd-symmetric extension at both ends; default pad length 3 * (2 * number_of_SOS_sections + 1 - min(number_of_zero_numerators_at_z0, number_of_zero_denominators_at_z0)); guarded samples excluded"
+    },
+    "analysis_window": {
+      "start": 0.23,
+      "stop": 699.77,
+      "unit": "ms",
+      "boundary_behavior": "retain event timestamps greater than or equal to start and less than or equal to stop on the common guarded recorded support"
+    }
+  },
+  "merge_rule": {
+    "window": 1.0,
+    "unit": "ms",
+    "boundary_behavior": "merge only when separation is strictly less than the window",
+    "representative": "earliest predicate event"
+  },
+  "burst_rule": {
+    "definition": "groups linked by within-cutoff interspike intervals",
+    "parameters": {
+      "cutoff_fraction_of_reference_median_isi": 0.5,
+      "minimum_spikes": 3
+    },
+    "boundary_behavior": "interspike interval equal to the cutoff remains in the group"
+  },
+  "timestamp_convention": {
+    "meaning": "upward middle-voltage crossing",
+    "reference_frame": "trajectory time origin",
+    "unit": "ms"
+  },
+  "uncertainty_or_tolerance": {
+    "value": 0.0030000000000143245,
+    "unit": "ms",
+    "basis": "three times the maximum analytic, refinement, and independent-detector discrepancy"
+  }
+}

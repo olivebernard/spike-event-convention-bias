@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools==83.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spikebias"
+version = "1.1.0"
+description = "Fixed-trajectory benchmark of event conventions and finite sampling"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = {file = "LICENSE"}
+authors = [
+  {name = "G. Blake Pierpoint", email = "gpierpo1@jh.edu"},
+  {name = "Olivier Bernard"},
+  {name = "Yichen Liu"},
+]
+dependencies = [
+  "matplotlib==3.11.1",
+  "numpy==2.5.1",
+  "pandas==3.0.5",
+  "PyYAML==6.0.3",
+  "scipy==1.18.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pypdf==6.15.0",
+  "pymupdf==1.28.2",
+  "pytest==9.1.1",
+  "ruff==0.16.0",
+]
+
+[project.scripts]
+spikebias = "spikebias.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers --basetemp=.pytest-tmp"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

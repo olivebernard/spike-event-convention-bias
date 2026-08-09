@@ -1,0 +1,54 @@
+{
+  "event_sets": {
+    "canonical_projection_sha256": "919cbc95f4d1488fe3c46ef0e3ea9c92c6af3ae0b2d8a043c41556d6555da38d",
+    "mismatches": 0,
+    "records_compared": 5376
+  },
+  "independent_generator": {
+    "path": "validation/guarded_phase_independent.py",
+    "sha256": "c003e11ba784fedf489b0bfb5e0a6f1646efade9b4eba09f76c0cf34832711aa"
+  },
+  "interpretation": "Two independently written implementations agree exactly after projection onto the frozen scientific event-set, support-context, pair-metric, and summary contracts.",
+  "pair_records": {
+    "canonical_projection_sha256": "dceb1e49e3db0a573861a7daf67b9b4ea2f280dd98b1ccfffa405375a5530047",
+    "mismatches": 0,
+    "records_compared": 18816
+  },
+  "primary_generator": {
+    "path": "validation/grid_support_sensitivity.py",
+    "sha256": "eb530407e390e27ba10d0a70771adafb071d479aaef78b77e771246708a8d6a9"
+  },
+  "schema_version": 1,
+  "status": "PASS",
+  "summaries": {
+    "base_pair_strata": 2352,
+    "base_rows_changing_category": 38,
+    "canonical_projection_sha256": "c8601f9f94d0e5fb9e16df98977a68dd8fcd4ed8625e18b22bd0cb30c653f231",
+    "changed_rows_by_cell": {
+      "hindmarsh_rose:bursting": 12,
+      "hodgkin_huxley:near_threshold": 15,
+      "hodgkin_huxley:tonic": 0,
+      "izhikevich:regular_spiking": 11,
+      "morris_lecar:near_threshold": 0,
+      "morris_lecar:tonic": 0
+    },
+    "classification_counts": {
+      "non_evaluable": 752,
+      "safe": 2894,
+      "timing_sensitive": 13003,
+      "unsafe": 2167
+    },
+    "event_set_records": 5376,
+    "maximum_reference_isi_by_cell": {
+      "hindmarsh_rose:bursting": 72.17271169130356,
+      "hodgkin_huxley:near_threshold": 18.174662722843664,
+      "hodgkin_huxley:tonic": 14.638327826790587,
+      "izhikevich:regular_spiking": 44.8140000822703,
+      "morris_lecar:near_threshold": 102.72716547529348,
+      "morris_lecar:tonic": 78.07755030625452
+    },
+    "mismatches": 0,
+    "phase_pair_records": 18816
+  },
+  "support_policy": "guarded_common_evaluation_after_detection"
+}

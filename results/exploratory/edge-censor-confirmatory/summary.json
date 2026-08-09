@@ -1,0 +1,258 @@
+{
+  "artifact_status": "POST_HOC_EXPLORATORY",
+  "censor_diagnostics": {
+    "censored_operations": 153,
+    "censored_operations_by_edge": {
+      "end": 100,
+      "start": 53
+    },
+    "changed_rows_by_cell": {
+      "analytic:asymmetric": 7,
+      "analytic:grazing": 4,
+      "analytic:transverse": 8,
+      "hindmarsh_rose:bursting": 34,
+      "hodgkin_huxley:near_threshold": 12,
+      "morris_lecar:near_threshold": 7,
+      "morris_lecar:tonic": 12
+    },
+    "changed_rows_by_mode": {
+      "antialias": 74,
+      "point": 10
+    },
+    "changed_rows_by_scope": {
+      "analytic": 19,
+      "canonical": 65
+    },
+    "classification_changed_rows": 84,
+    "rows_with_one_or_more_censored_operations": 143
+  },
+  "claim_use_boundary": "This stress test may qualify boundary-policy robustness; it must not replace or be pooled with the frozen confirmatory estimand.",
+  "denominators_and_classifications": {
+    "all": {
+      "cells": {
+        "classification_after": {
+          "non_evaluable": 0,
+          "safe": 0,
+          "timing_sensitive": 3,
+          "unsafe": 7
+        },
+        "classification_before": {
+          "non_evaluable": 0,
+          "safe": 0,
+          "timing_sensitive": 0,
+          "unsafe": 10
+        },
+        "denominator": 10,
+        "transitions": {
+          "unsafe->timing_sensitive": 3,
+          "unsafe->unsafe": 7
+        }
+      },
+      "pairs": {
+        "classification_after": {
+          "non_evaluable": 216,
+          "safe": 511,
+          "timing_sensitive": 2708,
+          "unsafe": 485
+        },
+        "classification_before": {
+          "non_evaluable": 211,
+          "safe": 511,
+          "timing_sensitive": 2629,
+          "unsafe": 569
+        },
+        "denominator": 3920,
+        "transitions": {
+          "non_evaluable->non_evaluable": 211,
+          "safe->safe": 511,
+          "timing_sensitive->timing_sensitive": 2629,
+          "unsafe->non_evaluable": 5,
+          "unsafe->timing_sensitive": 79,
+          "unsafe->unsafe": 485
+        }
+      },
+      "strata": {
+        "classification_after": {
+          "non_evaluable": 5,
+          "safe": 0,
+          "timing_sensitive": 93,
+          "unsafe": 42
+        },
+        "classification_before": {
+          "non_evaluable": 5,
+          "safe": 0,
+          "timing_sensitive": 86,
+          "unsafe": 49
+        },
+        "denominator": 140,
+        "transitions": {
+          "non_evaluable->non_evaluable": 5,
+          "timing_sensitive->timing_sensitive": 86,
+          "unsafe->timing_sensitive": 7,
+          "unsafe->unsafe": 42
+        }
+      }
+    },
+    "analytic": {
+      "cells": {
+        "classification_after": {
+          "non_evaluable": 0,
+          "safe": 0,
+          "timing_sensitive": 1,
+          "unsafe": 3
+        },
+        "classification_before": {
+          "non_evaluable": 0,
+          "safe": 0,
+          "timing_sensitive": 0,
+          "unsafe": 4
+        },
+        "denominator": 4,
+        "transitions": {
+          "unsafe->timing_sensitive": 1,
+          "unsafe->unsafe": 3
+        }
+      },
+      "pairs": {
+        "classification_after": {
+          "non_evaluable": 122,
+          "safe": 146,
+          "timing_sensitive": 1058,
+          "unsafe": 242
+        },
+        "classification_before": {
+          "non_evaluable": 117,
+          "safe": 146,
+          "timing_sensitive": 1044,
+          "unsafe": 261
+        },
+        "denominator": 1568,
+        "transitions": {
+          "non_evaluable->non_evaluable": 117,
+          "safe->safe": 146,
+          "timing_sensitive->timing_sensitive": 1044,
+          "unsafe->non_evaluable": 5,
+          "unsafe->timing_sensitive": 14,
+          "unsafe->unsafe": 242
+        }
+      },
+      "strata": {
+        "classification_after": {
+          "non_evaluable": 3,
+          "safe": 0,
+          "timing_sensitive": 29,
+          "unsafe": 24
+        },
+        "classification_before": {
+          "non_evaluable": 3,
+          "safe": 0,
+          "timing_sensitive": 27,
+          "unsafe": 26
+        },
+        "denominator": 56,
+        "transitions": {
+          "non_evaluable->non_evaluable": 3,
+          "timing_sensitive->timing_sensitive": 27,
+          "unsafe->timing_sensitive": 2,
+          "unsafe->unsafe": 24
+        }
+      }
+    },
+    "canonical": {
+      "cells": {
+        "classification_after": {
+          "non_evaluable": 0,
+          "safe": 0,
+          "timing_sensitive": 2,
+          "unsafe": 4
+        },
+        "classification_before": {
+          "non_evaluable": 0,
+          "safe": 0,
+          "timing_sensitive": 0,
+          "unsafe": 6
+        },
+        "denominator": 6,
+        "transitions": {
+          "unsafe->timing_sensitive": 2,
+          "unsafe->unsafe": 4
+        }
+      },
+      "pairs": {
+        "classification_after": {
+          "non_evaluable": 94,
+          "safe": 365,
+          "timing_sensitive": 1650,
+          "unsafe": 243
+        },
+        "classification_before": {
+          "non_evaluable": 94,
+          "safe": 365,
+          "timing_sensitive": 1585,
+          "unsafe": 308
+        },
+        "denominator": 2352,
+        "transitions": {
+          "non_evaluable->non_evaluable": 94,
+          "safe->safe": 365,
+          "timing_sensitive->timing_sensitive": 1585,
+          "unsafe->timing_sensitive": 65,
+          "unsafe->unsafe": 243
+        }
+      },
+      "strata": {
+        "classification_after": {
+          "non_evaluable": 2,
+          "safe": 0,
+          "timing_sensitive": 64,
+          "unsafe": 18
+        },
+        "classification_before": {
+          "non_evaluable": 2,
+          "safe": 0,
+          "timing_sensitive": 59,
+          "unsafe": 23
+        },
+        "denominator": 84,
+        "transitions": {
+          "non_evaluable->non_evaluable": 2,
+          "timing_sensitive->timing_sensitive": 59,
+          "unsafe->timing_sensitive": 5,
+          "unsafe->unsafe": 18
+        }
+      }
+    }
+  },
+  "rule": {
+    "action": "Ignore recorded unmatched primary-match-ledger operations whose sole event time is within the inclusive edge band; do not rematch, alter matched shifts, or alter event records.",
+    "analysis_window_edges": [
+      "start",
+      "end"
+    ],
+    "classification_priority": [
+      "unsafe",
+      "non_evaluable",
+      "timing_sensitive",
+      "safe"
+    ],
+    "edge_band_fraction_of_reference_median_isi": 0.25,
+    "inclusive_boundary": true,
+    "materiality_rule": {
+      "primary_metric_time_scale_fraction_of_isi": 0.05,
+      "timing_sensitive_if_q95_exceeds_either": [
+        {
+          "fraction": 0.01,
+          "reference": "reference_median_isi"
+        },
+        {
+          "fraction": 0.1,
+          "reference": "primary_metric_time_scale"
+        }
+      ]
+    },
+    "post_hoc": true,
+    "primary_matcher_cost_scale_fraction_of_isi": 0.25
+  },
+  "run_id": "confirmatory-20260729T231645.375807Z",
+  "scope": "Sampled strata only; cell results are sampled-only worst-pair envelopes, not the frozen all-strata cell endpoint."
+}

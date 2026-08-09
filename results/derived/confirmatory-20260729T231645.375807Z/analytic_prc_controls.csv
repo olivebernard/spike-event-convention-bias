@@ -1,0 +1,2 @@
+run_id,cell_id,model,regime,left_type,right_type,reversal,structural_non_evaluable,exclusion_reason,error_budget,rms_difference,max_absolute_difference
+confirmatory-20260729T231645.375807Z,analytic:shape_only_prc,analytic,shape_only_prc,type_i,type_ii,true,false,,9.9999999999999995e-07,0.24658554817961803,0.34872462652082009

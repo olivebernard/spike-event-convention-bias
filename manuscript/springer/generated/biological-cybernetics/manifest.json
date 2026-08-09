@@ -1,0 +1,231 @@
+{
+  "analysis_id": "BC-FIGURES-001",
+  "artifact_status": "BIOLOGICAL_CYBERNETICS_FIGURE_CANDIDATE",
+  "figure_specification": {
+    "eps_fonttype": 42,
+    "font_family": "Arial",
+    "font_sizes_pt": {
+      "maximum": 11,
+      "minimum": 8
+    },
+    "formats": [
+      "PDF",
+      "EPS"
+    ],
+    "interior_titles": false,
+    "non_color_encodings": [
+      "category hatches",
+      "line styles",
+      "marker shapes and fills",
+      "direct policy labels"
+    ],
+    "panel_labels": {
+      "figure1": [
+        "a",
+        "b"
+      ],
+      "figure2": [
+        "a",
+        "b"
+      ],
+      "figure3": [
+        "a",
+        "b"
+      ],
+      "figure_s1": [],
+      "figure_s2": [
+        "a",
+        "b"
+      ],
+      "figure_s3": [
+        "a",
+        "b"
+      ]
+    },
+    "pdf_fonttype": 42,
+    "width_mm": 174.0
+  },
+  "generator": {
+    "path": "scripts/build_biological_cybernetics_figures.py",
+    "sha256": "f47456dc4ea683bb69b8dbc94633be663acb8d6a313acbf209c419502e124d83"
+  },
+  "input_checksums": {
+    "manuscript/generated/figure3_prc_source.csv": "2d38b3839857b8fa42740db88f31119dee829a6aa1db2b461cba23edb6a007a5",
+    "manuscript/generated/figure3_synchrony_source.csv": "6bd9e8e94c17c41fba2fb83d44da316e37ad8535670068830bd79a32aa1e92c9",
+    "manuscript/generated/figure4_event_rasters_source.csv": "2afe86f3379f29e3a766f7aa360cc6cfc58fe0f6d93774607964e417852c3974",
+    "manuscript/generated/figure_s1_worst_pair_envelope_source.csv": "f9bfe00389eabf25d623d7d246872973715e07abb9644f3488694094e6a50e51",
+    "manuscript/generated/figure_s2_timing_sampling_source.csv": "e9c60ebb1212516859bd1bbe09101142b2b45a8753feb40891343c7083bb52f9",
+    "results/derived/confirmatory-20260729T231645.375807Z/pairwise_comparisons.csv": "dd832a4d6909c9b6702e33caf42311adb86f9829be085c46cb0e8f81c40121ff",
+    "results/robustness/grid-phase-support/grid_phase_pairwise.csv": "c1c7bcb618fcdb15d91cfa46ae6a048cbdcb0b6c9701feffb9fc03e56e8dbabb"
+  },
+  "input_run_id": "confirmatory-20260729T231645.375807Z",
+  "output_checksums": {
+    "figure1_contrast_family_source.csv": "b1be60e3f0671cd81543af6ddde9c37ecc9334904e8c4d3979a74b5d3494d13c",
+    "figure1_operating_map.eps": "c6b7b7f363b72e40160635696d1fb3a4183afa658cf640a2c49f3da4c4e52153",
+    "figure1_operating_map.pdf": "bc9fb83330a894cf71a79cae10a5e2c114d9e0d63ffc4f35a3f2cd924724dc37",
+    "figure2_cutoff_support.eps": "2eea40ab84f2a40e8636f01c188ad7a7e767ae87085337dad3a29feb8a352b58",
+    "figure2_cutoff_support.pdf": "a8fbdd1c7b4f40ada9a6253af3dc5e5aa79faecd5315950c9bdf0e3b6b6fa4de",
+    "figure2a_exceedance_source.csv": "c0b8dd7d1e9185fe3d6659e3d6fb5180c033ed182e61e7d036242112b147caf6",
+    "figure2a_survival_source.csv": "215d10d18fd361fcb8e34542647a79d00fcfd0b28ef7f3a5c2c6b9112be0108e",
+    "figure2b_phase_source.csv": "ed33731e548c0216e351a685c5171c99f477e695c8fbcf9cb1ba69ee201f6b7e",
+    "figure3_event_examples.eps": "d49e1cb600962e39aef3bc8aadb645ee2dba346054fe6d1d5ec69faa1d73232f",
+    "figure3_event_examples.pdf": "c873126723eb9a3116f2c4d65ec29f7123384cfa2762440039093bc80dde4120",
+    "figure3_event_source.csv": "ef2f958949b1acb89f74ede52bd62a08e9c1dc7c0e26897c21cd6119b83adbbf",
+    "figure3_selected_rows.csv": "165d155fd4002f41f2ff891dcf89818b3caafa9a35f73d626627c3e615c03dfb",
+    "figure_s1_worst_pair_envelope.eps": "3823e587a1423bd02e5f112ed3ba8da42d2d8ab4a139bdb678a1345d227f4d01",
+    "figure_s1_worst_pair_envelope.pdf": "4157eb652c33315a787ada71bf530ff5cd8374239c5e52174916d47507c796c5",
+    "figure_s1_worst_pair_envelope_source.csv": "f9bfe00389eabf25d623d7d246872973715e07abb9644f3488694094e6a50e51",
+    "figure_s2_timing_sampling.eps": "f9a6cc347c0fe26680bcd90c3cd840be5feadc92c403c77036ae2378b6c7932e",
+    "figure_s2_timing_sampling.pdf": "e3cba0530bec8729036783343a2ec3af1226673e80f1f11d7e4c9bc1d7d3cd87",
+    "figure_s2_timing_sampling_source.csv": "e9c60ebb1212516859bd1bbe09101142b2b45a8753feb40891343c7083bb52f9",
+    "figure_s3_constructed_controls.eps": "835d8a7012f05b85f83b53311b0d4863e65d6774a2da646e4d81a26ff8b1951f",
+    "figure_s3_constructed_controls.pdf": "f83f7cee4afb4eb0d6a84633552e52a1ba31d87c4cc9dd5bb6cc2404bd54a2f8",
+    "figure_s3_prc_source.csv": "2d38b3839857b8fa42740db88f31119dee829a6aa1db2b461cba23edb6a007a5",
+    "figure_s3_synchrony_source.csv": "6bd9e8e94c17c41fba2fb83d44da316e37ad8535670068830bd79a32aa1e92c9",
+    "selectors.json": "2e68c9c2c75a823923ecd5b71e1ca0b7a1ddfcbc3a49776217bd51f87612584c"
+  },
+  "reproduction_commands": {
+    "check": "uv run python scripts/build_biological_cybernetics_figures.py --check",
+    "write": "uv run python scripts/build_biological_cybernetics_figures.py --write"
+  },
+  "schema_version": 1,
+  "selectors": {
+    "analysis_id": "BC-FIGURES-001",
+    "figure1": {
+      "classification_map": {
+        "non_evaluable": "non_evaluable",
+        "safe": "within_tolerance",
+        "timing_sensitive": "timing_discordant",
+        "unsafe": "event_set_discordant"
+      },
+      "contrast_families": {
+        "localization_only": [
+          "vth_mid_grid__vs__vth_mid_linear",
+          "vth_mid_root__vs__vth_mid_grid",
+          "vth_mid_root__vs__vth_mid_linear"
+        ],
+        "predicate_or_feature": [
+          "dvdt_peak_quadratic__vs__dvdt_threshold_linear",
+          "vpeak_quadratic__vs__dvdt_peak_quadratic",
+          "vpeak_quadratic__vs__dvdt_threshold_linear",
+          "vth_high_root__vs__dvdt_peak_quadratic",
+          "vth_high_root__vs__dvdt_threshold_linear",
+          "vth_high_root__vs__vpeak_quadratic",
+          "vth_high_root__vs__vth_mid_grid",
+          "vth_high_root__vs__vth_mid_linear",
+          "vth_low_root__vs__dvdt_peak_quadratic",
+          "vth_low_root__vs__dvdt_threshold_linear",
+          "vth_low_root__vs__vpeak_quadratic",
+          "vth_low_root__vs__vth_mid_grid",
+          "vth_low_root__vs__vth_mid_linear",
+          "vth_mid_grid__vs__dvdt_peak_quadratic",
+          "vth_mid_grid__vs__dvdt_threshold_linear",
+          "vth_mid_grid__vs__vpeak_quadratic",
+          "vth_mid_linear__vs__dvdt_peak_quadratic",
+          "vth_mid_linear__vs__dvdt_threshold_linear",
+          "vth_mid_linear__vs__vpeak_quadratic",
+          "vth_mid_root__vs__dvdt_peak_quadratic",
+          "vth_mid_root__vs__dvdt_threshold_linear",
+          "vth_mid_root__vs__vpeak_quadratic"
+        ],
+        "threshold_level_definition": [
+          "vth_low_root__vs__vth_high_root",
+          "vth_low_root__vs__vth_mid_root",
+          "vth_mid_root__vs__vth_high_root"
+        ]
+      },
+      "partition_rule": "localization-only and threshold-level use the six explicit pair IDs; predicate/feature is the exact complement in the 28-pair inventory",
+      "scope": "canonical rows only; dense and sampled displayed separately"
+    },
+    "figure2a": {
+      "candidate_rule": "canonical rows whose frozen source class is safe or timing_sensitive",
+      "curve_rule": "empirical survival S(x) = finite-design fraction with exact stored q95_normalized_isi > x; step drops at every observed value",
+      "curve_source_rows": {
+        "dense": 168,
+        "sampled": 1950
+      },
+      "cutoffs": [
+        "0.005",
+        "0.01",
+        "0.02",
+        "0.05",
+        "0.10"
+      ],
+      "denominator_rule": "fixed timing-eligible finite-design rows within scope",
+      "exceedance_rule": "exact stored decimal q95_normalized_isi > cutoff",
+      "interpretation": "empirical finite-design fraction only; no inferential interpretation"
+    },
+    "figure2b": {
+      "candidate_rule": "all 2,352 canonical pair-strata at each policy and phase",
+      "metric": "count of source classification unsafe (event-set-discordant)",
+      "phases": [
+        "0",
+        "0.125",
+        "0.25",
+        "0.375",
+        "0.5",
+        "0.625",
+        "0.75",
+        "0.875"
+      ],
+      "policies": [
+        {
+          "display_policy": "guarded",
+          "policy_id": "guarded_common_evaluation_after_detection"
+        },
+        {
+          "display_policy": "native",
+          "policy_id": "native_phase_dependent_recorded_window"
+        },
+        {
+          "display_policy": "crop-first",
+          "policy_id": "intersect_and_crop_before_detection"
+        }
+      ]
+    },
+    "figure3": {
+      "dense_max_q95": {
+        "rule": "filter canonical dense rows with nonempty q95_normalized_isi; maximize exact stored decimal q95_normalized_isi; break ties lexicographically by (cell_id, stratum_id, pair_id)",
+        "selected_row_key": {
+          "cell_id": "morris_lecar:near_threshold",
+          "pair_id": "vth_low_root__vs__vpeak_quadratic",
+          "run_id": "confirmatory-20260729T231645.375807Z",
+          "stratum_id": "dense_reference"
+        },
+        "selected_value": "0.17857343872022566",
+        "tie_count_at_extreme": 1
+      },
+      "sampled_max_unmatched": {
+        "rule": "filter canonical sampled source-classification unsafe rows; maximize exact stored decimal unmatched_fraction; break ties lexicographically by (cell_id, stratum_id, pair_id)",
+        "selected_row_key": {
+          "cell_id": "hindmarsh_rose:bursting",
+          "pair_id": "vth_high_root__vs__dvdt_peak_quadratic",
+          "run_id": "confirmatory-20260729T231645.375807Z",
+          "stratum_id": "antialias:1"
+        },
+        "selected_value": "1",
+        "tie_count_at_extreme": 134
+      }
+    },
+    "online_resources": {
+      "figure_s1": {
+        "masked_non_evaluable_encoding": "x over any evaluable aggregate containing a masked non-evaluable pair",
+        "scope": "locked 10-cell by 15-stratum worst-pair envelope",
+        "source": "manuscript/generated/figure_s1_worst_pair_envelope_source.csv"
+      },
+      "figure_s2": {
+        "scope": "locked 10-cell by 15-stratum timing and sampling summary",
+        "source": "manuscript/generated/figure_s2_timing_sampling_source.csv",
+        "summary_rule": "raw cell values with group median and IQR"
+      },
+      "figure_s3": {
+        "scope": "locked constructed phase-response and synchrony controls",
+        "sources": [
+          "manuscript/generated/figure3_prc_source.csv",
+          "manuscript/generated/figure3_synchrony_source.csv"
+        ]
+      }
+    },
+    "schema_version": 1
+  }
+}

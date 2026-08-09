@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:spikebias:schema:reporting-profile:1",
+  "title": "Extended spike-event reporting profile",
+  "description": "Post-confirmatory eight-field reporting recommendation. This does not replace the checksum-frozen event_metadata.schema.json used by the confirmatory run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_definition",
+    "threshold_and_direction",
+    "localization",
+    "output_grid",
+    "merge_rule",
+    "burst_rule",
+    "timestamp_convention",
+    "uncertainty_or_tolerance"
+  ],
+  "properties": {
+    "event_definition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "threshold_and_direction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quantity", "value", "unit", "direction"],
+      "properties": {
+        "quantity": {"type": "string", "minLength": 1},
+        "value": {"type": ["number", "null"]},
+        "unit": {"type": "string", "minLength": 1},
+        "direction": {"type": "string", "minLength": 1}
+      }
+    },
+    "localization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "implementation", "boundary_behavior"],
+      "properties": {
+        "method": {"type": "string", "minLength": 1},
+        "implementation": {"type": "string", "minLength": 1},
+        "boundary_behavior": {"type": "string", "minLength": 1}
+      }
+    },
+    "output_grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "interval",
+        "unit",
+        "grid_origin",
+        "grid_alignment",
+        "preprocessing",
+        "analysis_window"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["dense_reference", "point", "antialias", "other"]
+        },
+        "interval": {"type": "number", "exclusiveMinimum": 0},
+        "unit": {"type": "string", "minLength": 1},
+        "grid_origin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "unit", "reference"],
+          "properties": {
+            "value": {"type": "number"},
+            "unit": {"type": "string", "minLength": 1},
+            "reference": {"type": "string", "minLength": 1}
+          }
+        },
+        "grid_alignment": {"type": "string", "minLength": 1},
+        "preprocessing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "implementation",
+            "filter_family",
+            "filter_order",
+            "cutoff",
+            "phase_behavior",
+            "settling_guard",
+            "edge_extension"
+          ],
+          "properties": {
+            "method": {
+              "type": "string",
+              "enum": ["none", "point_sampling", "filter_then_sample", "other"]
+            },
+            "implementation": {"type": "string", "minLength": 1},
+            "filter_family": {"type": ["string", "null"]},
+            "filter_order": {"type": ["integer", "null"], "minimum": 1},
+            "cutoff": {
+              "oneOf": [
+                {"type": "null"},
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["value", "reference"],
+                  "properties": {
+                    "value": {"type": "number", "exclusiveMinimum": 0},
+                    "reference": {"type": "string", "minLength": 1}
+                  }
+                }
+              ]
+            },
+            "phase_behavior": {"type": "string", "minLength": 1},
+            "settling_guard": {"type": "string", "minLength": 1},
+            "edge_extension": {"type": "string", "minLength": 1}
+          }
+        },
+        "analysis_window": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["start", "stop", "unit", "boundary_behavior"],
+          "properties": {
+            "start": {"type": "number"},
+            "stop": {"type": "number"},
+            "unit": {"type": "string", "minLength": 1},
+            "boundary_behavior": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "merge_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["window", "unit", "boundary_behavior", "representative"],
+      "properties": {
+        "window": {"type": "number", "minimum": 0},
+        "unit": {"type": "string", "minLength": 1},
+        "boundary_behavior": {"type": "string", "minLength": 1},
+        "representative": {"type": "string", "minLength": 1}
+      }
+    },
+    "burst_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["definition", "parameters", "boundary_behavior"],
+      "properties": {
+        "definition": {"type": "string", "minLength": 1},
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cutoff_fraction_of_reference_median_isi",
+            "minimum_spikes"
+          ],
+          "properties": {
+            "cutoff_fraction_of_reference_median_isi": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "minimum_spikes": {"type": "integer", "minimum": 2}
+          }
+        },
+        "boundary_behavior": {"type": "string", "minLength": 1}
+      }
+    },
+    "timestamp_convention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["meaning", "reference_frame", "unit"],
+      "properties": {
+        "meaning": {"type": "string", "minLength": 1},
+        "reference_frame": {"type": "string", "minLength": 1},
+        "unit": {"type": "string", "minLength": 1}
+      }
+    },
+    "uncertainty_or_tolerance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit", "basis"],
+      "properties": {
+        "value": {"type": "number", "minimum": 0},
+        "unit": {"type": "string", "minLength": 1},
+        "basis": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

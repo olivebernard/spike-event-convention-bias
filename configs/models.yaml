@@ -1,0 +1,31 @@
+schema_version: 1
+hodgkin_huxley:
+  source: 10.1113/jphysiol.1952.sp004764
+  units: {time: ms, voltage: mV, current_density: uA_per_cm2}
+  regimes:
+    near_threshold: {input_current: 6.5, duration: 800.0, discard: 200.0}
+    tonic: {input_current: 10.0, duration: 800.0, discard: 100.0}
+morris_lecar:
+  source: 10.1016/S0006-3495(81)84782-0
+  tuple_status: frozen_author_specified
+  tuple_documentation_source: 10.1007/s00285-017-1101-1
+  tuple_origin_claim: none
+  regime_current_status: author_specified
+  units: {time: ms, voltage: mV, current_density: uA_per_cm2}
+  parameters:
+    {capacitance: 20.0, g_ca: 4.4, g_k: 8.0, g_l: 2.0,
+     v_ca: 120.0, v_k: -84.0, v_l: -60.0,
+     v1: -1.2, v2: 18.0, v3: 2.0, v4: 30.0, phi: 0.04}
+  regimes:
+    near_threshold: {input_current: 90.0, duration: 1200.0, discard: 300.0}
+    tonic: {input_current: 110.0, duration: 1200.0, discard: 200.0}
+izhikevich:
+  source: 10.1109/TNN.2003.820440
+  units: {time: ms, voltage: mV}
+  regimes:
+    regular_spiking: {a: 0.02, b: 0.2, c: -65.0, d: 8.0, input_current: 10.0, duration: 800.0, discard: 100.0}
+hindmarsh_rose:
+  source: 10.1098/rspb.1984.0024
+  units: {time: model_time, voltage: model_voltage}
+  regimes:
+    bursting: {a: 1.0, b: 3.0, c: 1.0, d: 5.0, r: 0.006, s: 4.0, x_rest: -1.6, input_current: 3.25, duration: 1500.0, discard: 500.0}

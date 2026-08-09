@@ -1,0 +1,17 @@
+analysis_id,selection_id,cell_id,stratum_id,pair_id,convention_id,display_convention,pair_role,event_present,event_time_from_focal_isi,reference_median_isi,focal_time
+BC-FIGURES-001,dense_max_q95,morris_lecar:near_threshold,dense_reference,vth_low_root__vs__vpeak_quadratic,vth_low_root,V-low root,first,true,-0.089286719379145132,102.72716532743502,333.83378280325189
+BC-FIGURES-001,dense_max_q95,morris_lecar:near_threshold,dense_reference,vth_low_root__vs__vpeak_quadratic,vth_mid_root,V-mid root,other,true,0.030724839998131779,102.72716532743502,333.83378280325189
+BC-FIGURES-001,dense_max_q95,morris_lecar:near_threshold,dense_reference,vth_low_root__vs__vpeak_quadratic,vth_high_root,V-high root,other,true,0.055286217672287391,102.72716532743502,333.83378280325189
+BC-FIGURES-001,dense_max_q95,morris_lecar:near_threshold,dense_reference,vth_low_root__vs__vpeak_quadratic,vth_mid_grid,V-mid grid,other,true,0.030743739367104037,102.72716532743502,333.83378280325189
+BC-FIGURES-001,dense_max_q95,morris_lecar:near_threshold,dense_reference,vth_low_root__vs__vpeak_quadratic,vth_mid_linear,V-mid linear,other,true,0.030724839788517481,102.72716532743502,333.83378280325189
+BC-FIGURES-001,dense_max_q95,morris_lecar:near_threshold,dense_reference,vth_low_root__vs__vpeak_quadratic,vpeak_quadratic,V-peak quadratic,second,true,0.089286719379144577,102.72716532743502,333.83378280325189
+BC-FIGURES-001,dense_max_q95,morris_lecar:near_threshold,dense_reference,vth_low_root__vs__vpeak_quadratic,dvdt_peak_quadratic,dV/dt peak,other,true,0.044430576518426849,102.72716532743502,333.83378280325189
+BC-FIGURES-001,dense_max_q95,morris_lecar:near_threshold,dense_reference,vth_low_root__vs__vpeak_quadratic,dvdt_threshold_linear,dV/dt threshold,other,true,-0.0043596309299385348,102.72716532743502,333.83378280325189
+BC-FIGURES-001,sampled_max_unmatched,hindmarsh_rose:bursting,antialias:1,vth_high_root__vs__dvdt_peak_quadratic,vth_low_root,V-low root,other,true,0.0025669099083544446,23.258737452264633,28.798412388488053
+BC-FIGURES-001,sampled_max_unmatched,hindmarsh_rose:bursting,antialias:1,vth_high_root__vs__dvdt_peak_quadratic,vth_mid_root,V-mid root,other,true,0.044600270076757383,23.258737452264633,28.798412388488053
+BC-FIGURES-001,sampled_max_unmatched,hindmarsh_rose:bursting,antialias:1,vth_high_root__vs__dvdt_peak_quadratic,vth_high_root,V-high root,first,false,,23.258737452264633,28.798412388488053
+BC-FIGURES-001,sampled_max_unmatched,hindmarsh_rose:bursting,antialias:1,vth_high_root__vs__dvdt_peak_quadratic,vth_mid_grid,V-mid grid,other,true,0.051661772870433768,23.258737452264633,28.798412388488053
+BC-FIGURES-001,sampled_max_unmatched,hindmarsh_rose:bursting,antialias:1,vth_high_root__vs__dvdt_peak_quadratic,vth_mid_linear,V-mid linear,other,true,0.049577038991723214,23.258737452264633,28.798412388488053
+BC-FIGURES-001,sampled_max_unmatched,hindmarsh_rose:bursting,antialias:1,vth_high_root__vs__dvdt_peak_quadratic,vpeak_quadratic,V-peak quadratic,other,true,0.07167054327596166,23.258737452264633,28.798412388488053
+BC-FIGURES-001,sampled_max_unmatched,hindmarsh_rose:bursting,antialias:1,vth_high_root__vs__dvdt_peak_quadratic,dvdt_peak_quadratic,dV/dt peak,second,true,0,23.258737452264633,28.798412388488053
+BC-FIGURES-001,sampled_max_unmatched,hindmarsh_rose:bursting,antialias:1,vth_high_root__vs__dvdt_peak_quadratic,dvdt_threshold_linear,dV/dt threshold,other,true,-0.023004606775968037,23.258737452264633,28.798412388488053

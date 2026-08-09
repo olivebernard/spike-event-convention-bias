@@ -1,0 +1,81 @@
+{
+  "accepted": true,
+  "artifact_status": "POST_AUDIT_ROBUSTNESS",
+  "base_rows_by_cell": {
+    "hindmarsh_rose:bursting": {
+      "changed": 12,
+      "total": 392
+    },
+    "hodgkin_huxley:near_threshold": {
+      "changed": 15,
+      "total": 392
+    },
+    "hodgkin_huxley:tonic": {
+      "changed": 0,
+      "total": 392
+    },
+    "izhikevich:regular_spiking": {
+      "changed": 11,
+      "total": 392
+    },
+    "morris_lecar:near_threshold": {
+      "changed": 0,
+      "total": 392
+    },
+    "morris_lecar:tonic": {
+      "changed": 0,
+      "total": 392
+    }
+  },
+  "base_rows_changing_category": 38,
+  "bundle_checksums": {
+    "event_sets_sha256": "127e7d64fd5dee32e7a343f6b7a31f5685cfad5915df8669434e1a7340c10148",
+    "pair_rows_sha256": "bb4327eb46c2f48627004d5b5656cf47a16f5b41f487ffe95b70f4ded81e7b25"
+  },
+  "classification_counts": {
+    "non_evaluable": 752,
+    "safe": 2894,
+    "timing_sensitive": 13003,
+    "unsafe": 2167
+  },
+  "denominators": {
+    "base_pair_strata": 2352,
+    "canonical_cells_requested": 6,
+    "canonical_cells_valid": 6,
+    "event_set_records": 5376,
+    "invalid_cells": 0,
+    "invalid_strata": 0,
+    "pair_rows": 18816
+  },
+  "edge_policy": "retain_full_detection_context_then_half_open_evaluation",
+  "evaluation_inclusion": "left_closed_right_open",
+  "guard_definition": "max(2*sample_interval, merge_window, maximum_reference_isi)",
+  "implementation": "independent",
+  "input_run_id": "confirmatory-20260729T231645.375807Z",
+  "invalid_cells": [],
+  "invalid_strata": [],
+  "maximum_reference_isi_by_cell": {
+    "hindmarsh_rose:bursting": 72.17271169130356,
+    "hodgkin_huxley:near_threshold": 18.174662722843664,
+    "hodgkin_huxley:tonic": 14.638327826790587,
+    "izhikevich:regular_spiking": 44.8140000822703,
+    "morris_lecar:near_threshold": 102.72716547529348,
+    "morris_lecar:tonic": 78.07755030625452
+  },
+  "maximum_reference_isi_definition": "maximum positive successive difference among merged dense vpeak_quadratic event times",
+  "phase_fractions": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875
+  ],
+  "post_hoc": true,
+  "protocol": "PA-001A_as_clarified_by_PA-002",
+  "schema_version": 1,
+  "summary_content_sha256": "8eea17a203bd91b5531c7f825c6add9d2a81d4d59f60266b50b94691d8bf50d9",
+  "support_policy": "guarded_common_evaluation_after_detection"
+}

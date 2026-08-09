@@ -1,0 +1,31 @@
+schema_version: 1
+run_kind: pilot
+master_seed: 13013
+models:
+  analytic: [transverse, asymmetric, grazing, close_doublet, shape_only_prc]
+  hodgkin_huxley: [near_threshold, tonic]
+  morris_lecar: [near_threshold, tonic]
+  izhikevich: [regular_spiking]
+  hindmarsh_rose: [bursting]
+  synthetic_pair: [ranking_reversal_control]
+conventions:
+  - vth_low_root
+  - vth_mid_root
+  - vth_high_root
+  - vth_mid_grid
+  - vth_mid_linear
+  - vpeak_quadratic
+  - dvdt_peak_quadratic
+  - dvdt_threshold_linear
+sample_intervals_physical_ms: [0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0]
+sample_intervals_model_time: [0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0]
+sample_modes: [point, antialias]
+prc_phases: 16
+prc_error_budget: 1.0e-6
+bootstrap_draws: 5000
+burst_cutoff_isi_fraction: 0.5
+burst_min_spikes: 3
+max_workers: 4
+limits:
+  cpu_hours: 20
+  artifact_gb: 5

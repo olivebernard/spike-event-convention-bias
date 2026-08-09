@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/spikebias/event-metadata.schema.json",
+  "title": "Spike-event convention metadata profile",
+  "description": "Eight-field simulator-neutral profile for interpreting or comparing an event set.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_definition",
+    "threshold_and_direction",
+    "localization",
+    "output_grid",
+    "merge_rule",
+    "burst_rule",
+    "timestamp_convention",
+    "uncertainty_or_tolerance"
+  ],
+  "properties": {
+    "event_definition": {
+      "type": "string",
+      "enum": [
+        "upward_voltage_crossing",
+        "local_voltage_maximum",
+        "rising_derivative_maximum",
+        "upward_derivative_crossing",
+        "model_reset_annotation"
+      ]
+    },
+    "threshold_and_direction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quantity", "value", "unit", "direction"],
+      "properties": {
+        "quantity": {
+          "type": "string",
+          "enum": ["voltage", "voltage_derivative", "not_applicable"]
+        },
+        "value": {"type": ["number", "null"]},
+        "unit": {"type": "string", "minLength": 1},
+        "direction": {
+          "type": "string",
+          "enum": ["upward", "local_maximum", "not_applicable"]
+        }
+      }
+    },
+    "localization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "implementation"],
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "dense_bracketed_root",
+            "sampled_pchip_bracketed_root",
+            "sample_grid",
+            "linear_interpolation",
+            "quadratic_three_point",
+            "model_annotation"
+          ]
+        },
+        "implementation": {"type": "string", "minLength": 1}
+      }
+    },
+    "output_grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "interval", "unit"],
+      "properties": {
+        "mode": {"type": "string", "enum": ["dense_reference", "point", "antialias"]},
+        "interval": {"type": "number", "exclusiveMinimum": 0},
+        "unit": {"type": "string", "minLength": 1}
+      }
+    },
+    "merge_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["window", "unit", "representative"],
+      "properties": {
+        "window": {"type": "number", "minimum": 0},
+        "unit": {"type": "string", "minLength": 1},
+        "representative": {
+          "type": "string",
+          "enum": ["first", "last", "earliest_predicate_event"]
+        }
+      }
+    },
+    "burst_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["definition", "parameters"],
+      "properties": {
+        "definition": {"type": "string", "minLength": 1},
+        "parameters": {"type": "object"}
+      }
+    },
+    "timestamp_convention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["meaning", "reference_frame", "unit"],
+      "properties": {
+        "meaning": {"type": "string", "minLength": 1},
+        "reference_frame": {"type": "string", "minLength": 1},
+        "unit": {"type": "string", "minLength": 1}
+      }
+    },
+    "uncertainty_or_tolerance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit", "basis"],
+      "properties": {
+        "value": {"type": "number", "minimum": 0},
+        "unit": {"type": "string", "minLength": 1},
+        "basis": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

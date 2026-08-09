@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or its generated data, please cite the versioned archive."
+title: "Event conventions and finite sampling shape spike-time measurements in fixed neuronal trajectories: code and data"
+type: software
+authors:
+  - given-names: "G. Blake"
+    family-names: "Pierpoint"
+    email: "gpierpo1@jh.edu"
+    orcid: "https://orcid.org/0000-0001-8288-8549"
+    affiliation: "Department of Biomedical Engineering, Whiting School of Engineering, Johns Hopkins University, 3400 North Charles Street, Baltimore, Maryland 21218, USA; Weyl Center for Mathematical Physics, 1235 Pennsylvania Avenue SE, Suite 1294, Washington, DC 20003, USA"
+  - given-names: "Olivier"
+    family-names: "Bernard"
+    orcid: "https://orcid.org/0009-0007-0177-1607"
+    affiliation: "UFR PhITEM (Physics, Engineering, Earth, Environment, Mechanics), Université Grenoble Alpes, 230 rue de la Physique, 38400 Saint-Martin-d'Hères, France; Weyl Center for Mathematical Physics, 1235 Pennsylvania Avenue SE, Suite 1294, Washington, DC 20003, USA"
+  - given-names: "Yichen"
+    family-names: "Liu"
+    orcid: "https://orcid.org/0009-0005-2367-1493"
+    affiliation: "Department of Computer Science and Engineering, Shanghai Jiao Tong University, 800 Dongchuan Road, Shanghai 200240, China; Weyl Center for Mathematical Physics, 1235 Pennsylvania Avenue SE, Suite 1294, Washington, DC 20003, USA"
+version: 1.1.0
+date-released: 2026-08-09
+license: BSD-3-Clause
+repository-code: "https://github.com/olivebernard/spike-event-convention-bias"
+doi: 10.5281/zenodo.21855370

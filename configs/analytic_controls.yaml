@@ -1,0 +1,97 @@
+schema_version: 1
+status: frozen_before_pilot
+units: {time: ms, voltage: mV}
+
+# Each pulse is baseline outside [onset, peak + fall]. On its rise,
+# v(t) = baseline + amplitude * sin(pi * (t - onset) / (2 * rise))**2.
+# On its fall,
+# v(t) = baseline + amplitude * cos(pi * (t - peak) / (2 * fall))**2,
+# where peak = onset + rise.
+pulse_family:
+  baseline: -60.0
+  amplitude: 100.0
+  threshold_levels: [-20.0, 0.0, 20.0]
+  exact_upcrossing: >-
+    onset + (2 * rise / pi) * asin(sqrt((threshold - baseline) / amplitude))
+  exact_peak: onset + rise
+  exact_rising_dvdt_peak: onset + rise / 2
+  exact_rising_dvdt_peak_value: amplitude * pi / (2 * rise)
+
+controls:
+  transverse:
+    duration: 60.0
+    pulses:
+      - {onset: 8.0, rise: 2.0, fall: 2.0}
+      - {onset: 28.0, rise: 2.0, fall: 2.0}
+      - {onset: 48.0, rise: 2.0, fall: 2.0}
+    expected_events_per_voltage_threshold_without_merge: 3
+
+  asymmetric:
+    duration: 60.0
+    pulses:
+      - {onset: 8.5, rise: 1.5, fall: 5.0}
+      - {onset: 28.5, rise: 1.5, fall: 5.0}
+      - {onset: 48.5, rise: 1.5, fall: 5.0}
+    expected_events_per_voltage_threshold_without_merge: 3
+
+  grazing:
+    duration: 60.0
+    baseline: -60.0
+    amplitude: 60.0
+    pulses:
+      - {onset: 28.0, rise: 2.0, fall: 2.0}
+    expected:
+      vth_low_upcrossings: 1
+      vth_mid_upcrossings: 0
+      vth_high_upcrossings: 0
+      voltage_peaks: 1
+    note: The middle threshold is touched at the maximum but never crossed upward.
+
+  close_doublet:
+    duration: 60.0
+    pulses:
+      - {onset: 28.0, rise: 0.2, fall: 0.2}
+      - {onset: 28.75, rise: 0.2, fall: 0.2}
+    expected_events_without_merge: 2
+    expected_events_with_primary_1_ms_merge: 1
+
+shape_only_prc:
+  phases: 16
+  period: 20.0
+  baseline_rise: 2.0
+  fall: 3.0
+  true_peak_shift_ms: 0.2
+  rise_change_ms: "0.8 * sin(2 * pi * phase)"
+  phase_grid: "arange(16) / 16"
+  expected_peak_class: type_i
+  expected_mid_threshold_class: type_ii
+  note: >-
+    Perturbed pulses move every peak later by 0.2 ms while changing the rise
+    duration at fixed perturbed peak. The exact middle-threshold shift is
+    true_peak_shift_ms - (1 - alpha_mid) * rise_change_ms, where
+    alpha_mid = (2 / pi) * asin(sqrt(0.6)). Thus peak timing is Type I and
+    middle-threshold timing has both signs, giving the preregistered Type
+    I-to-Type II positive-control reversal.
+
+synthetic_pair:
+  period: 20.0
+  event_count: 20
+  baseline_rise: 2.0
+  fall: 3.0
+  condition_a:
+    description: Identical shapes with a 0.25 ms peak lag.
+    peak_lag_ms: 0.25
+    rise_a_ms: 2.0
+    rise_b_ms: 2.0
+  condition_b:
+    description: Aligned peaks with different rise durations.
+    peak_lag_ms: 0.0
+    rise_a_ms: 2.0
+    rise_b_ms: 3.0
+  expected_peak_ranking: condition_b_more_synchronous
+  expected_mid_threshold_ranking: condition_a_more_synchronous
+  note: >-
+    For the middle threshold, the shape-induced lag in condition B is
+    (1 - alpha_mid) ms and exceeds 0.25 ms. Van Rossum distance is therefore
+    designed to reverse the A/B ordering between peak and middle-threshold
+    events at the frozen tau fractions.

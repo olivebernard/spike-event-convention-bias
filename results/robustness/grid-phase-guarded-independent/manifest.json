@@ -1,0 +1,28 @@
+{
+  "artifact_status": "POST_AUDIT_ROBUSTNESS",
+  "generator": {
+    "path": "validation/guarded_phase_independent.py",
+    "sha256": "c003e11ba784fedf489b0bfb5e0a6f1646efade9b4eba09f76c0cf34832711aa"
+  },
+  "implementation": "independent",
+  "input_checksums": {
+    "configs/confirmatory.yaml": "45872203971c2db6274d38c92bfb7e94f6da4c2bc9137c0e24455b9bf6433f05",
+    "configs/frozen/confirmatory-20260729/models.yaml": "351666317d9dbc69dcad3a5874777b57c7ce883633e8af065e4cd22baca847a9",
+    "governance/PROTOCOL_AMENDMENTS.md": "1e1526fbd3f00f6bbe037a04ac48ddc3910c2174ca7d30674dd688a5853d4ddc",
+    "results/raw/confirmatory-20260729T231645.375807Z/manifest.json": "5723be1cdc22f813cd595de64e50eb056143daf66b6649b840cfd3ebe2110304"
+  },
+  "input_run_id": "confirmatory-20260729T231645.375807Z",
+  "output_checksums": {
+    "event_sets.jsonl": "127e7d64fd5dee32e7a343f6b7a31f5685cfad5915df8669434e1a7340c10148",
+    "pair_rows.jsonl": "bb4327eb46c2f48627004d5b5656cf47a16f5b41f487ffe95b70f4ded81e7b25",
+    "summary.json": "a52a5e14ca73104fb0b71ad9765f2c59ec58e39c888908acaa4b89d84df77e7a"
+  },
+  "protocol": "PA-001A_as_clarified_by_PA-002",
+  "record_checksums": {
+    "event_sets_sha256": "127e7d64fd5dee32e7a343f6b7a31f5685cfad5915df8669434e1a7340c10148",
+    "pair_rows_sha256": "bb4327eb46c2f48627004d5b5656cf47a16f5b41f487ffe95b70f4ded81e7b25"
+  },
+  "reproduction_command": "uv run python validation/guarded_phase_independent.py --write",
+  "schema_version": 1,
+  "summary_content_sha256": "8eea17a203bd91b5531c7f825c6add9d2a81d4d59f60266b50b94691d8bf50d9"
+}

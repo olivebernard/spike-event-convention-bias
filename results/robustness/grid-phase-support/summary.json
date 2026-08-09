@@ -1,0 +1,538 @@
+{
+  "amendment_freeze_commits": [
+    "f9de82998a771b361f53ec6d94219099c7aa365a",
+    "f1c09bd22be68668fc1bd6d3105719dd777e7973"
+  ],
+  "artifact_status": "POST_AUDIT_ROBUSTNESS",
+  "classification_display_map": {
+    "non_evaluable": "non_evaluable",
+    "safe": "within_tolerance",
+    "timing_sensitive": "timing_discordant",
+    "unsafe": "event_set_discordant"
+  },
+  "denominators": {
+    "canonical_cells": 6,
+    "convention_pairs": 28,
+    "conventions": 8,
+    "event_set_records": 16128,
+    "pair_records": 56448,
+    "phases": 8,
+    "policies": 3,
+    "sample_intervals": 7,
+    "sample_modes": 2
+  },
+  "diagnostic_policy_replay": {
+    "intersect_and_crop_before_detection": {
+      "diagnostic_reference": 53,
+      "observed": 53,
+      "reconciled": true
+    },
+    "native_phase_dependent_recorded_window": {
+      "diagnostic_reference": 84,
+      "observed": 84,
+      "reconciled": true
+    }
+  },
+  "guarded_result_had_no_numerical_target": true,
+  "input_run_id": "confirmatory-20260729T231645.375807Z",
+  "interpretation_boundary": "This finite, deterministic, post-audit analysis compares prespecified support and edge policies. It is not a population estimate, and the guarded count was not specified before execution.",
+  "phase_fractions": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875
+  ],
+  "phase_zero_native_replay": {
+    "event_count_each_convention": {
+      "checked": 672,
+      "expected": 672
+    },
+    "matched_pair_count": {
+      "checked": 2352,
+      "expected": 2352
+    },
+    "pair_classification": {
+      "checked": 2352,
+      "expected": 2352
+    },
+    "passed": true,
+    "q95_absolute_shift": {
+      "checked": 2352,
+      "expected": 2352
+    },
+    "sampled_trajectory_checksum": {
+      "checked": 84,
+      "expected": 84
+    },
+    "unmatched_fraction": {
+      "checked": 2352,
+      "expected": 2352
+    }
+  },
+  "policies": {
+    "guarded_common_evaluation_after_detection": {
+      "base_pair_strata": 2352,
+      "base_rows_changing_category": 38,
+      "canonical_cells_with_event_set_discordance_by_phase": {
+        "0": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.125": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.25": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.375": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.5": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.625": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.75": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.875": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        }
+      },
+      "changed_rows_by_cell": {
+        "hindmarsh_rose:bursting": 12,
+        "hodgkin_huxley:near_threshold": 15,
+        "izhikevich:regular_spiking": 11
+      },
+      "classification_counts_by_phase": {
+        "0": {
+          "non_evaluable": 94,
+          "safe": 367,
+          "timing_sensitive": 1614,
+          "unsafe": 277
+        },
+        "0.125": {
+          "non_evaluable": 94,
+          "safe": 356,
+          "timing_sensitive": 1618,
+          "unsafe": 284
+        },
+        "0.25": {
+          "non_evaluable": 94,
+          "safe": 362,
+          "timing_sensitive": 1619,
+          "unsafe": 277
+        },
+        "0.375": {
+          "non_evaluable": 94,
+          "safe": 363,
+          "timing_sensitive": 1630,
+          "unsafe": 265
+        },
+        "0.5": {
+          "non_evaluable": 94,
+          "safe": 363,
+          "timing_sensitive": 1630,
+          "unsafe": 265
+        },
+        "0.625": {
+          "non_evaluable": 94,
+          "safe": 357,
+          "timing_sensitive": 1629,
+          "unsafe": 272
+        },
+        "0.75": {
+          "non_evaluable": 94,
+          "safe": 362,
+          "timing_sensitive": 1631,
+          "unsafe": 265
+        },
+        "0.875": {
+          "non_evaluable": 94,
+          "safe": 364,
+          "timing_sensitive": 1632,
+          "unsafe": 262
+        }
+      },
+      "edge_policy": "retain_full_detection_context_then_half_open_evaluation",
+      "evaluation_inclusion": "left_closed_right_open",
+      "phase_pair_records": 18816
+    },
+    "intersect_and_crop_before_detection": {
+      "base_pair_strata": 2352,
+      "base_rows_changing_category": 53,
+      "canonical_cells_with_event_set_discordance_by_phase": {
+        "0": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.125": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.25": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.375": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.5": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.625": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.75": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.875": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        }
+      },
+      "changed_rows_by_cell": {
+        "hindmarsh_rose:bursting": 34,
+        "hodgkin_huxley:near_threshold": 10,
+        "izhikevich:regular_spiking": 9
+      },
+      "classification_counts_by_phase": {
+        "0": {
+          "non_evaluable": 94,
+          "safe": 362,
+          "timing_sensitive": 1551,
+          "unsafe": 345
+        },
+        "0.125": {
+          "non_evaluable": 94,
+          "safe": 355,
+          "timing_sensitive": 1551,
+          "unsafe": 352
+        },
+        "0.25": {
+          "non_evaluable": 94,
+          "safe": 359,
+          "timing_sensitive": 1555,
+          "unsafe": 344
+        },
+        "0.375": {
+          "non_evaluable": 94,
+          "safe": 362,
+          "timing_sensitive": 1560,
+          "unsafe": 336
+        },
+        "0.5": {
+          "non_evaluable": 94,
+          "safe": 360,
+          "timing_sensitive": 1565,
+          "unsafe": 333
+        },
+        "0.625": {
+          "non_evaluable": 94,
+          "safe": 356,
+          "timing_sensitive": 1562,
+          "unsafe": 340
+        },
+        "0.75": {
+          "non_evaluable": 94,
+          "safe": 359,
+          "timing_sensitive": 1566,
+          "unsafe": 333
+        },
+        "0.875": {
+          "non_evaluable": 94,
+          "safe": 361,
+          "timing_sensitive": 1564,
+          "unsafe": 333
+        }
+      },
+      "edge_policy": "crop_to_closed_common_support_then_detect",
+      "evaluation_inclusion": "closed",
+      "phase_pair_records": 18816
+    },
+    "native_phase_dependent_recorded_window": {
+      "base_pair_strata": 2352,
+      "base_rows_changing_category": 84,
+      "canonical_cells_with_event_set_discordance_by_phase": {
+        "0": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.125": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.25": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.375": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.5": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.625": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.75": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        },
+        "0.875": {
+          "cells": [
+            "hindmarsh_rose:bursting",
+            "hodgkin_huxley:near_threshold",
+            "hodgkin_huxley:tonic",
+            "izhikevich:regular_spiking",
+            "morris_lecar:near_threshold",
+            "morris_lecar:tonic"
+          ],
+          "count": 6
+        }
+      },
+      "changed_rows_by_cell": {
+        "hindmarsh_rose:bursting": 43,
+        "hodgkin_huxley:near_threshold": 25,
+        "izhikevich:regular_spiking": 9,
+        "morris_lecar:tonic": 7
+      },
+      "classification_counts_by_phase": {
+        "0": {
+          "non_evaluable": 94,
+          "safe": 365,
+          "timing_sensitive": 1585,
+          "unsafe": 308
+        },
+        "0.125": {
+          "non_evaluable": 94,
+          "safe": 355,
+          "timing_sensitive": 1561,
+          "unsafe": 342
+        },
+        "0.25": {
+          "non_evaluable": 94,
+          "safe": 360,
+          "timing_sensitive": 1568,
+          "unsafe": 330
+        },
+        "0.375": {
+          "non_evaluable": 94,
+          "safe": 365,
+          "timing_sensitive": 1585,
+          "unsafe": 308
+        },
+        "0.5": {
+          "non_evaluable": 94,
+          "safe": 363,
+          "timing_sensitive": 1587,
+          "unsafe": 308
+        },
+        "0.625": {
+          "non_evaluable": 94,
+          "safe": 359,
+          "timing_sensitive": 1584,
+          "unsafe": 315
+        },
+        "0.75": {
+          "non_evaluable": 94,
+          "safe": 362,
+          "timing_sensitive": 1585,
+          "unsafe": 311
+        },
+        "0.875": {
+          "non_evaluable": 94,
+          "safe": 364,
+          "timing_sensitive": 1595,
+          "unsafe": 299
+        }
+      },
+      "edge_policy": "detect_and_evaluate_on_native_valid_support",
+      "evaluation_inclusion": "closed",
+      "phase_pair_records": 18816
+    }
+  },
+  "post_hoc": true,
+  "primary_support_policy": "guarded_common_evaluation_after_detection",
+  "schema_version": 1
+}

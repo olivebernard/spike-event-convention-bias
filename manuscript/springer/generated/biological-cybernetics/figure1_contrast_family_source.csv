@@ -1,0 +1,7 @@
+analysis_id,scope,contrast_family,pair_id_count,pair_rows,within_tolerance,timing_discordant,event_set_discordant,non_evaluable,within_tolerance_fraction,timing_discordant_fraction,event_set_discordant_fraction,non_evaluable_fraction
+BC-FIGURES-001,dense,localization_only,3,18,18,0,0,0,1,0,0,0
+BC-FIGURES-001,dense,threshold_level_definition,3,18,2,16,0,0,0.1111111111111111,0.88888888888888884,0,0
+BC-FIGURES-001,dense,predicate_or_feature,22,132,24,108,0,0,0.18181818181818182,0.81818181818181823,0,0
+BC-FIGURES-001,sampled,localization_only,3,252,177,57,0,18,0.70238095238095233,0.22619047619047619,0,0.071428571428571425
+BC-FIGURES-001,sampled,threshold_level_definition,3,252,11,183,48,10,0.043650793650793648,0.72619047619047616,0.19047619047619047,0.03968253968253968
+BC-FIGURES-001,sampled,predicate_or_feature,22,1848,177,1345,260,66,0.095779220779220783,0.7278138528138528,0.1406926406926407,0.035714285714285712

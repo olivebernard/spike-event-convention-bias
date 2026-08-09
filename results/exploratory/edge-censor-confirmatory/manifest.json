@@ -1,0 +1,29 @@
+{
+  "artifact_status": "POST_HOC_EXPLORATORY",
+  "deterministic": true,
+  "generator": {
+    "path": "validation/edge_censor_sensitivity.py",
+    "sha256": "5f5e5bbb200dfc800c46749901311a067e49dc63ebaa9291ab6e3e088468b5f5"
+  },
+  "input_checksums": {
+    "derived_analysis_manifest.json": "dd326442e57df2d4f2785ae8ba64dd4e97efbb13e039e5466cea217886144eb2",
+    "derived_pairwise_comparisons.csv": "dd832a4d6909c9b6702e33caf42311adb86f9829be085c46cb0e8f81c40121ff",
+    "derived_stratum_classifications.csv": "d62560e6dfd9f942e01a73a4de12eba7a984668f0803484d7b4e4a4ea9ed841d",
+    "frozen_confirmatory_config": "45872203971c2db6274d38c92bfb7e94f6da4c2bc9137c0e24455b9bf6433f05",
+    "raw_manifest.json": "5723be1cdc22f813cd595de64e50eb056143daf66b6649b840cfd3ebe2110304"
+  },
+  "input_run_id": "confirmatory-20260729T231645.375807Z",
+  "output_checksums": {
+    "edge_censor_pairwise.csv": "3aa3340339f839e289a84844407dc055f0d3b6c93a4fb3d901598aadaf36c8bb",
+    "summary.json": "2b7f308ea85659953ac44ee3cfe9e484e9078af027cc6cfdb91fecb4fd612a44"
+  },
+  "post_hoc": true,
+  "reproduction_commands": {
+    "check": "python validation/edge_censor_sensitivity.py --check --repository-root \".\" --raw-manifest \"results/raw/confirmatory-20260729T231645.375807Z/manifest.json\" --analysis-manifest \"results/derived/confirmatory-20260729T231645.375807Z/analysis_manifest.json\" --derived-dir \"results/derived/confirmatory-20260729T231645.375807Z\" --output-dir \"results/exploratory/edge-censor-confirmatory\"",
+    "write": "python validation/edge_censor_sensitivity.py --write --repository-root \".\" --raw-manifest \"results/raw/confirmatory-20260729T231645.375807Z/manifest.json\" --analysis-manifest \"results/derived/confirmatory-20260729T231645.375807Z/analysis_manifest.json\" --derived-dir \"results/derived/confirmatory-20260729T231645.375807Z\" --output-dir \"results/exploratory/edge-censor-confirmatory\""
+  },
+  "source_commits": {
+    "confirmatory_analysis": "09c86aec3c097606dcb304f8236c57912fb01fd6",
+    "confirmatory_run": "ee2f2ba712e105ba6c624398d79d9c10157a5d53"
+  }
+}
